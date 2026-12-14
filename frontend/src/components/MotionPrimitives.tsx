@@ -38,7 +38,7 @@ export function KineticMarquee({
 
   useEffect(() => {
     let active = true;
-    fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`)
+    fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active || !data) return;
@@ -61,9 +61,12 @@ export function KineticMarquee({
         setHalfWidth(trackRef.current.scrollWidth / 2);
       }
     };
-    measure();
+    const raf = requestAnimationFrame(measure);
     window.addEventListener('resize', measure, { passive: true });
-    return () => window.removeEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measure);
+    };
   }, [livePhrases, enabled]);
 
   if (!enabled) return null;
@@ -89,7 +92,9 @@ export function KineticMarquee({
 
   const dotColor = theme === 'red' ? 'bg-black' : 'bg-[#ef0035]';
 
-  const items = [...livePhrases, ...livePhrases];
+  const repeatCount = Math.max(2, Math.ceil(12 / Math.max(1, livePhrases.length)));
+  const baseSet = Array.from({ length: repeatCount }, () => livePhrases).flat();
+  const items = [...baseSet, ...baseSet];
 
   return (
     <MotionConfig reducedMotion="user">

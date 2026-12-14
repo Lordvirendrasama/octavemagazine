@@ -12,16 +12,6 @@ export default function NewsletterSignup({
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
   const [msg, setMsg] = useState('');
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('octave-newsletter-email');
-      if (saved) {
-        setStatus('done');
-        setMsg(`Subscribed (${saved})`);
-      }
-    } catch {}
-  }, []);
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const clean = email.trim();
@@ -59,9 +49,19 @@ export default function NewsletterSignup({
 
   if (status === 'done') {
     return (
-      <div className="inline-flex min-h-[44px] items-center gap-2 border border-[#ef0035] bg-[#ef0035]/10 px-4 py-2 font-mono text-xs font-bold text-[#ef0035]">
+      <div className="inline-flex min-h-[44px] flex-wrap items-center gap-3 border border-[#ef0035] bg-[#ef0035]/10 px-4 py-2 font-mono text-xs font-bold text-[#ef0035]">
         <span>● IN FREQUENCY</span>
         <span className={surface === 'dark' ? 'text-white/90' : 'text-[var(--fg-primary)]'}>{msg}</span>
+        <button
+          type="button"
+          onClick={() => {
+            setStatus('idle');
+            setMsg('');
+          }}
+          className="ml-1 underline underline-offset-4 hover:opacity-80"
+        >
+          Add another
+        </button>
       </div>
     );
   }
