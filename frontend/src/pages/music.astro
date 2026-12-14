@@ -1,0 +1,69 @@
+---
+import RagaLayout from '../layouts/RagaLayout.astro';
+import ReviewsDirectory, { type ReviewCardData } from '../components/ReviewsDirectory';
+import PlaylistShowcase, { type PlaylistItem } from '../components/PlaylistShowcase';
+import { getAllEditorialItems, fetchWorkerReviews, fetchWorkerPlaylists } from '../lib/editorialData';
+import { SITE_CONFIG } from '../config/site';
+
+const [allItems, reviews, playlists]: [any[], ReviewCardData[], PlaylistItem[]] = await Promise.all([
+  getAllEditorialItems(),
+  fetchWorkerReviews(),
+  fetchWorkerPlaylists(),
+]);
+
+const musicNews = allItems.filter((i) => i.category === 'NEWS' || i.category === 'FEATURE' || i.category === 'INTERVIEW').slice(0, 4);
+---
+
+<RagaLayout
+  title={`Music — Releases, News & Recommendations | ${SITE_CONFIG.brandName}`}
+  description="New music releases, critical album reviews, genre coverage, and editorial recommendations."
+>
+  <section class="theme-page border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">SECTION 01 // MUSIC</div>
+      <h1 class="font-display-octave mt-2 text-5xl leading-[0.88] sm:text-7xl">RELEASES, CRITIQUES &amp; NEWS</h1>
+      <p class="mt-3 max-w-2xl font-editorial text-lg theme-secondary sm:text-xl">
+        Genre-defying records, live sessions, singles, and dispatches from recording rooms around the globe.
+      </p>
+    </div>
+  </section>
+
+  {/* Music News & Features Strip */}
+  <section class="theme-subtle border-b theme-border px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-6 flex items-end justify-between">
+        <h2 class="font-display-octave text-3xl sm:text-4xl">LATEST MUSIC DISPATCHES</h2>
+        <a href="/discover" class="font-mono text-xs font-bold text-[#ef0035] hover:underline">ALL STORIES →</a>
+      </div>
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {musicNews.map((item) => (
+          <a href={item.href} data-morph-card class="group flex flex-col justify-between border theme-card p-4 transition hover:border-[var(--border-strong)]">
+            <div>
+              <img src={item.heroImage} alt={item.title} class="aspect-[16/10] w-full object-cover" loading="lazy" />
+              <div class="mt-3 font-mono text-[9px] font-bold tracking-widest text-[#ef0035]">{item.category}</div>
+              <h3 class="font-display-octave mt-1 text-xl leading-tight group-hover:text-[#ef0035]">{item.title}</h3>
+              <p class="mt-2 line-clamp-2 text-xs theme-secondary">{item.subheading}</p>
+            </div>
+            <div class="mt-3 border-t theme-border pt-2 font-mono text-[10px] theme-muted">{item.readTime}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Dedicated Album, EP, Single & Live Filter Directory */}
+  <section class="theme-page px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="font-display-octave mb-6 text-3xl sm:text-4xl">REVIEW CATALOG</h2>
+      <ReviewsDirectory client:load reviews={reviews} />
+    </div>
+  </section>
+
+  {/* Recommendations via Playlists */}
+  <section class="theme-band border-t theme-border px-4 py-14 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="font-display-octave mb-8 text-3xl sm:text-5xl">CURATED RECOMMENDATIONS</h2>
+      <PlaylistShowcase client:load playlists={playlists} compact={true} />
+    </div>
+  </section>
+</RagaLayout>

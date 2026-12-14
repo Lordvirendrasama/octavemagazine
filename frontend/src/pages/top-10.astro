@@ -1,0 +1,32 @@
+---
+import RagaLayout from '../layouts/RagaLayout.astro';
+import Top10Widget, { type Top10Issue } from '../components/Top10Widget';
+import SpotifySection from '../components/SpotifySection';
+import { fetchWorkerTop10 } from '../lib/editorialData';
+import { SITE_CONFIG } from '../config/site';
+
+const issues: Top10Issue[] = await fetchWorkerTop10();
+---
+
+<RagaLayout title={`Global Top 10 — ${SITE_CONFIG.brandName}`}>
+  <section class="theme-band border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">WEEKLY GLOBAL COUNTDOWN</div>
+      <h1 class="font-display-octave mt-2 text-5xl sm:text-7xl">OCTAVE TOP 10</h1>
+      <p class="mt-2 max-w-2xl font-editorial text-lg theme-secondary">
+        Weekly rankings, reader voting, studio canon lists, and downloadable 1080×1920 posters anchored by Spotify.
+      </p>
+    </div>
+  </section>
+
+  <section class="theme-page px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <Top10Widget client:load issues={issues} compact={false} />
+      </div>
+      <div class="lg:col-span-4">
+        <SpotifySection client:load />
+      </div>
+    </div>
+  </section>
+</RagaLayout>

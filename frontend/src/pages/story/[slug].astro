@@ -1,0 +1,66 @@
+---
+import RagaLayout from '../../layouts/RagaLayout.astro';
+import StoryArticleReader from '../../components/StoryArticleReader';
+import {
+  fetchWorkerArticleBySlug,
+  fetchWorkerArticles,
+  getAllEditorialItems,
+  type UnifiedArticle,
+} from '../../lib/editorialData';
+import { SITE_CONFIG } from '../../config/site';
+
+export async function getStaticPaths() {
+  const workerArticles = await fetchWorkerArticles(100);
+  return workerArticles
+    .filter((wa) => wa.kind === 'story')
+    .map((wa) => ({
+      params: { slug: wa.slug },
+      props: { workerArticle: wa },
+    }));
+}
+
+const { workerArticle } = Astro.props;
+const slug = workerArticle?.slug || '';
+const detailedWorker = workerArticle ? await fetchWorkerArticleBySlug(slug) : null;
+const resolvedWorker = detailedWorker || workerArticle;
+
+const allItems = await getAllEditorialItems();
+const article: UnifiedArticle = resolvedWorker;
+
+const related = allItems
+  .filter(
+    (i) =>
+      i.slug !== article.slug &&
+      (article.relatedSlugs.includes(i.slug) || i.category === article.category),
+  )
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: article.title,
+  description: article.subheading,
+  datePublished: article.publishDate,
+  image: article.heroImage,
+  author: { '@type': 'Person', name: article.author },
+  publisher: { '@type': 'Organization', name: SITE_CONFIG.brandName },
+};
+---
+
+<RagaLayout
+  title={`${article.title} | ${SITE_CONFIG.brandName}`}
+  description={article.subheading}
+  ogImage={article.heroImage}
+  ogType="article"
+  jsonLd={jsonLd}
+  darkHeader={true}
+>
+  <StoryArticleReader
+    client:load
+    article={article}
+    related={related}
+    galleryImages={resolvedWorker?.galleryImages || []}
+  >
+    <div set:html={resolvedWorker?.bodyHtml || `<p>${article.subheading}</p>`} />
+  </StoryArticleReader>
+</RagaLayout>

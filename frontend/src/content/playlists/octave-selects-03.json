@@ -1,0 +1,18 @@
+{
+  "title": "OCTAVE SELECTS 03: GOLDEN HOUR HORN ROOMS",
+  "curator": "Clara Mendes",
+  "curatorRole": "São Paulo Correspondent",
+  "genreTag": "SAMBA JAZZ / HORN",
+  "description": "Demonstration curation capturing dry vintage tube preamps, crisp electric Rhodes keys, and sunlit afternoon jazz.",
+  "coverImage": "/images/interview-horn.jpg",
+  "atmosphereBg": "#302315",
+  "spotifyUrl": "https://open.spotify.com",
+  "bandcampUrl": "https://bandcamp.com",
+  "featured": false,
+  "isDemo": true,
+  "tracks": [
+    { "title": "Morning Concrete", "artist": "Grupo Rua Nova", "duration": "03:49" },
+    { "title": "Harbor Mist Overtones", "artist": "Nora Lindqvist Ensemble", "duration": "04:55" },
+    { "title": "Bias Current No. 4", "artist": "Aoi Takahashi & Kamo Quartet", "duration": "05:14" }
+  ]
+}

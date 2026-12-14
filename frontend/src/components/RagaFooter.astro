@@ -1,0 +1,67 @@
+---
+import OctaveLogo from './OctaveLogo';
+import NewsletterSignup from './NewsletterSignup';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<footer class="border-t theme-border theme-band pt-14 pb-24 sm:pb-10">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <OctaveLogo tone="auto" size="lg" showTagline={true} />
+        <p class="mt-4 max-w-xs text-xs leading-relaxed theme-muted">
+          International digital music &amp; culture magazine spotlighting artists, acoustic studios, fashion movements, and global sound culture.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          {SITE_CONFIG.socials.map((soc) => (
+            <a
+              href={soc.href}
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-full border theme-border px-3 py-1 font-mono text-[10px] font-bold tracking-wider transition hover:border-[#ef0035] hover:bg-[#ef0035] hover:text-white"
+            >
+              {soc.label.toUpperCase()} ↗
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">PUBLICATION</div>
+        <ul class="mt-3 space-y-2 text-xs font-medium theme-secondary">
+          <li><a href="/discover" class="transition hover:text-[#ef0035]">Discover</a></li>
+          <li><a href="/music" class="transition hover:text-[#ef0035]">Music</a></li>
+          <li><a href="/artists" class="transition hover:text-[#ef0035]">Artists</a></li>
+          <li><a href="/reviews" class="transition hover:text-[#ef0035]">Reviews</a></li>
+          <li><a href="/interviews" class="transition hover:text-[#ef0035]">Interviews</a></li>
+          <li><a href="/culture" class="transition hover:text-[#ef0035]">Culture</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">EDITIONS &amp; DESK</div>
+        <ul class="mt-3 space-y-2 text-xs font-medium theme-secondary">
+          <li><a href="/playlists" class="transition hover:text-[#ef0035]">OCTAVE Selects</a></li>
+          <li><a href="/issues" class="transition hover:text-[#ef0035]">The Issue</a></li>
+          <li><a href="/about" class="transition hover:text-[#ef0035]">About OCTAVE</a></li>
+          <li><a href="/contact" class="transition hover:text-[#ef0035]">Contact</a></li>
+          <li><a href="/submit" class="transition hover:text-[#ef0035]">Editorial Submissions</a></li>
+          <li><a href="/top-10" class="transition hover:text-[#ef0035]">Top 10 Charts</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">STAY IN FREQUENCY</div>
+        <p class="mt-2 text-xs theme-muted">Weekly dispatches, artist portraits, and edition releases straight to your inbox.</p>
+        <div class="mt-3">
+          <NewsletterSignup client:load />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-3 border-t theme-border pt-6 font-mono text-[10px] tracking-[0.14em] theme-muted sm:flex-row sm:items-center">
+      <span>© 2026 {SITE_CONFIG.brandName}. {SITE_CONFIG.positioning}</span>
+      <span>{SITE_CONFIG.email.toUpperCase()} · {SITE_CONFIG.location.toUpperCase()}</span>
+    </div>
+  </div>
+</footer>

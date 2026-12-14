@@ -1,0 +1,17 @@
+{
+  "issueNumber": 1,
+  "editionCode": "VOL. 01 // AUTUMN 2026",
+  "title": "NIGHT VOLTAGE & POLYRHYTHM",
+  "subtitle": "Modular Synthesizers Meet Brass Ensembles Across Atlantic Scenes",
+  "coverImage": "/images/artist-spotlight.jpg",
+  "atmosphereBg": "#1d2228",
+  "releaseDate": "NOVEMBER 2026",
+  "description": "Inaugural digital edition spotlighting clockless modular synthesis, small-run vinyl cutting, and multi-continent live ensemble sessions.",
+  "current": false,
+  "featuredStories": [
+    { "title": "Eko Modular Suites — Tunde Okafor Collective", "category": "ALBUM REVIEW · 9.1", "href": "/reviews/eko-modular-suites" },
+    { "title": "Bronze Over Timber: Late-Night Brass in Daylight", "category": "INTERVIEW", "href": "/story/bronze-over-timber" },
+    { "title": "Open-Reel Craft: Kyoto Recording Notes", "category": "FEATURE", "href": "/story/kyoto-signal-schematic" }
+  ],
+  "isDemo": true
+}

@@ -1,0 +1,146 @@
+---
+import { getCollection, render } from 'astro:content';
+import RagaLayout from '../../layouts/RagaLayout.astro';
+import { getAllEditorialItems } from '../../lib/editorialData';
+import { SITE_CONFIG } from '../../config/site';
+
+export async function getStaticPaths() {
+  const artists = await getCollection('artists');
+  return artists.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const [allItems, allArtists] = await Promise.all([getAllEditorialItems(), getCollection('artists')]);
+
+const linkedStories = allItems.filter(
+  (i) => i.artistSlug === entry.id || i.artist?.toLowerCase() === entry.data.name.toLowerCase(),
+);
+const relatedArtists = allArtists.filter((a) => entry.data.relatedArtists.includes(a.id));
+---
+
+<RagaLayout
+  title={`${entry.data.name} — Artist Profile | ${SITE_CONFIG.brandName}`}
+  description={entry.data.bio}
+  ogImage={entry.data.portrait}
+  darkHeader={true}
+>
+  <header
+    class="relative overflow-hidden text-white"
+    style={`background-color: ${entry.data.atmosphereBg || '#141414'}`}
+  >
+    <div data-parallax="28" class="pointer-events-none absolute inset-0 opacity-25">
+      <img src={entry.data.portrait} alt="" class="h-full w-full scale-115 object-cover blur-3xl" />
+    </div>
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden border border-white/25 bg-black">
+            <img src={entry.data.portrait} alt={entry.data.name} class="morph-target-hero aspect-[4/5] w-full object-cover" />
+          </div>
+        </div>
+        <div class="min-w-0 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold tracking-[0.2em]">
+            <a href="/artists" class="text-white/75 hover:text-[#ef0035]">← ARTISTS</a>
+            <span class="bg-[#ef0035] px-2.5 py-0.5 text-white">{entry.data.tier}</span>
+            <span>{entry.data.location.toUpperCase()}</span>
+            {entry.data.isDemo && (
+              <span class="border border-white/25 px-2 py-0.5 text-white/70">DEMO PROFILE</span>
+            )}
+          </div>
+          <h1 class="font-display-octave mt-4 text-[clamp(2rem,4.5vw,4.1rem)] leading-[0.92]">
+            {entry.data.name}
+          </h1>
+          <p class="mt-4 font-editorial text-xl leading-snug text-white/85 sm:text-2xl">{entry.data.bio}</p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {entry.data.genres.map((g) => (
+              <span class="rounded-full border border-white/25 bg-black/25 px-3 py-1 font-mono text-[10px] font-bold">
+                {g.toUpperCase()}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            {entry.data.links.spotify && (
+              <a href={entry.data.links.spotify} target="_blank" rel="noreferrer" class="min-h-[42px] inline-flex items-center bg-[#ef0035] px-5 font-mono text-xs font-bold text-white hover:bg-white hover:text-black">
+                SPOTIFY ↗
+              </a>
+            )}
+            {entry.data.links.bandcamp && (
+              <a href={entry.data.links.bandcamp} target="_blank" rel="noreferrer" class="min-h-[42px] inline-flex items-center border border-white/30 px-5 font-mono text-xs font-bold text-white hover:bg-white hover:text-black">
+                BANDCAMP ↗
+              </a>
+            )}
+            {entry.data.links.appleMusic && (
+              <a href={entry.data.links.appleMusic} target="_blank" rel="noreferrer" class="min-h-[42px] inline-flex items-center border border-white/30 px-5 font-mono text-xs font-bold text-white hover:bg-white hover:text-black">
+                APPLE MUSIC ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="theme-page px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">DISCOGRAPHY</div>
+        <div class="mt-4 divide-y divide-[var(--border-subtle)] border-y theme-border">
+          {entry.data.discography.map((d) => (
+            <div class="flex items-center justify-between gap-4 py-4">
+              <div class="flex items-center gap-4">
+                {d.cover && <img src={d.cover} alt={d.title} class="h-14 w-14 shrink-0 object-cover" loading="lazy" />}
+                <div>
+                  <div class="font-display-octave text-xl">{d.title}</div>
+                  <div class="font-mono text-xs theme-muted">{d.format} · {d.label}</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs font-bold">{d.year}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="editorial-essay mt-8 font-serif text-lg leading-relaxed">
+          <Content />
+        </div>
+      </div>
+
+      <div class="space-y-8 lg:col-span-5">
+        <div>
+          <div class="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">INTERVIEWS &amp; REVIEWS</div>
+          <div class="mt-4 space-y-3">
+            {linkedStories.map((st) => (
+              <a href={st.href} data-morph-card class="group block border theme-card p-4 transition hover:border-[var(--border-strong)]">
+                <div class="font-mono text-[9px] font-bold tracking-widest text-[#ef0035]">{st.category}</div>
+                <div class="font-display-octave mt-1 text-xl group-hover:text-[#ef0035]">{st.title}</div>
+                <p class="mt-1 line-clamp-2 text-xs theme-secondary">{st.subheading}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {relatedArtists.length > 0 && (
+          <div>
+            <div class="font-mono text-[10px] font-bold tracking-[0.2em] theme-muted">RELATED ARTISTS</div>
+            <div class="mt-4 space-y-3">
+              {relatedArtists.map((ra) => (
+                <a href={`/artists/${ra.id}`} data-morph-card class="group flex items-center gap-3 border theme-card p-3 transition hover:border-[var(--border-strong)]">
+                  <img src={ra.data.portrait} alt={ra.data.name} class="h-14 w-14 shrink-0 object-cover" loading="lazy" />
+                  <div>
+                    <div class="font-display-octave text-lg group-hover:text-[#ef0035]">{ra.data.name}</div>
+                    <div class="font-mono text-[10px] theme-muted">{ra.data.location}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</RagaLayout>

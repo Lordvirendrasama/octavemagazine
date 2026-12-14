@@ -1,0 +1,18 @@
+{
+  "title": "OCTAVE SELECTS 01: MAGNETIC TAPE & LATE PIANO",
+  "curator": "Kenji Sato",
+  "curatorRole": "Tokyo Senior Editor",
+  "genreTag": "ELECTROACOUSTIC / JAZZ",
+  "description": "Demonstration curation pairing felt-muted piano textures, bowing overtones, and warm analog tape saturation for deep nocturnal focus.",
+  "coverImage": "/images/cover-studio.jpg",
+  "atmosphereBg": "#1b1d20",
+  "spotifyUrl": "https://open.spotify.com",
+  "bandcampUrl": "https://bandcamp.com",
+  "featured": true,
+  "isDemo": true,
+  "tracks": [
+    { "title": "Kamogawa Dawn Study", "artist": "Aoi Takahashi & Kamo Quartet", "duration": "04:22" },
+    { "title": "Concrete Acoustic 01", "artist": "Klara Weiss Trio", "duration": "06:14" },
+    { "title": "Diffuser Meditation", "artist": "Mori Acoustic Lab", "duration": "05:08" }
+  ]
+}

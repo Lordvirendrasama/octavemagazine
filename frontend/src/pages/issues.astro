@@ -1,0 +1,70 @@
+---
+import RagaLayout from '../layouts/RagaLayout.astro';
+import { fetchWorkerIssues } from '../lib/editorialData';
+import { SITE_CONFIG } from '../config/site';
+
+const rawIssues = await fetchWorkerIssues();
+const sortedIssues = rawIssues.map((iss: any) => ({ data: iss }));
+---
+
+<RagaLayout
+  title={`The Issue Archive — ${SITE_CONFIG.brandName}`}
+  description="Browse current and previous digital editions of OCTAVE Magazine featuring cover artwork and stories."
+  darkHeader={true}
+>
+  <section class="theme-band border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">SECTION 07 // DIGITAL EDITIONS</div>
+      <h1 class="font-display-octave mt-2 text-5xl leading-[0.88] sm:text-7xl">THE ISSUE ARCHIVE</h1>
+      <p class="mt-3 max-w-2xl font-editorial text-lg theme-secondary sm:text-xl">
+        Digital magazine volumes assembling longform music interviews, reviews, and cultural photography (demonstration archive).
+      </p>
+    </div>
+  </section>
+
+  <section class="theme-page px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl space-y-12">
+      {sortedIssues.map((iss) => (
+        <article
+          class={`grid items-center gap-8 border p-5 sm:p-8 lg:grid-cols-12 ${
+            iss.data.current ? 'border-[#ef0035] theme-card-elevated shadow-md' : 'theme-card'
+          }`}
+        >
+          <div class="lg:col-span-5">
+            <div class="relative overflow-hidden border theme-border bg-black">
+              <img src={iss.data.coverImage} alt={iss.data.title} class="aspect-[3/4] w-full object-cover" loading="lazy" />
+              <div class="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/85 to-transparent p-5 text-white">
+                <div class="font-display-octave text-3xl text-white">OCTAVE</div>
+                <div class="font-mono text-[9px] font-bold tracking-[0.24em] text-[#ef0035]">{iss.data.editionCode}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2.5 font-mono text-[10px] font-bold tracking-[0.2em]">
+              <span class="bg-[#ef0035] px-2.5 py-0.5 text-white">
+                {iss.data.current ? 'CURRENT ISSUE' : 'PREVIOUS EDITION'}
+              </span>
+              <span class="theme-muted">{iss.data.releaseDate}</span>
+            </div>
+            <h2 class="font-display-octave mt-3 text-4xl leading-[0.9] sm:text-6xl">{iss.data.title}</h2>
+            <p class="mt-2 font-editorial text-xl theme-secondary">{iss.data.subtitle}</p>
+            <p class="mt-3 text-sm leading-relaxed theme-muted">{iss.data.description}</p>
+
+            <div class="mt-6 divide-y divide-[var(--border-subtle)] border-y theme-border">
+              {iss.data.featuredStories.map((fs, i) => (
+                <a href={fs.href} class="group flex items-center justify-between gap-4 py-3 transition hover:text-[#ef0035]">
+                  <div>
+                    <div class="font-mono text-[9px] font-bold tracking-widest text-[#ef0035]">0{i + 1} · {fs.category}</div>
+                    <div class="font-bold">{fs.title}</div>
+                  </div>
+                  <span class="font-mono text-xs">READ →</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</RagaLayout>

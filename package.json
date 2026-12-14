@@ -1,0 +1,12 @@
+{
+  "name": "raga-magazine-workspace",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:all": "node scripts/dev-all.mjs",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run typecheck",
+    "build": "npm run build:backend && npm run build:frontend"
+  }
+}

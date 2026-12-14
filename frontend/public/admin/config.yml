@@ -1,0 +1,76 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/octave-magazine
+  branch: main
+
+media_folder: "frontend/public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "stories"
+    label: "Stories, Interviews & Culture"
+    folder: "frontend/src/content/stories"
+    create: true
+    extension: "mdx"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Subheading", name: "subheading", widget: "text" }
+      - { label: "Category", name: "category", widget: "select", options: ["INTERVIEW", "CULTURE", "NEWS", "FEATURE", "DISCOVER", "MUSIC"] }
+      - { label: "Sub-Category", name: "subCategory", widget: "string", required: false }
+      - { label: "Hero Image", name: "heroImage", widget: "image", default: "/images/artist-spotlight.jpg" }
+      - { label: "Author", name: "author", widget: "string" }
+      - { label: "Publish Date", name: "publishDate", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Read Time", name: "readTime", widget: "string", default: "5 MIN READ" }
+      - { label: "Pull Quote", name: "pullQuote", widget: "text", required: false }
+      - { label: "Atmosphere Bg Hex", name: "atmosphereBg", widget: "string", default: "#141414" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "reviews"
+    label: "Reviews"
+    folder: "frontend/src/content/reviews"
+    create: true
+    extension: "mdx"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Artist", name: "artist", widget: "string" }
+      - { label: "Format", name: "format", widget: "select", options: ["ALBUM", "EP", "SINGLE", "LIVE"], default: "ALBUM" }
+      - { label: "Label", name: "label", widget: "string", default: "Independent" }
+      - { label: "City", name: "city", widget: "string", required: false }
+      - { label: "Release Date", name: "releaseDate", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Score", name: "score", widget: "number", value_type: "float", min: 0, max: 10, step: 0.1 }
+      - { label: "Essential", name: "essential", widget: "boolean", default: false }
+      - { label: "Genre", name: "genre", widget: "string" }
+      - { label: "BPM", name: "bpm", widget: "number", default: 108 }
+      - { label: "Cover Image", name: "cover", widget: "image", default: "/images/cover-vinyl.jpg" }
+      - { label: "Author", name: "author", widget: "string", default: "OCTAVE Editorial Desk" }
+      - { label: "Read Time", name: "readTime", widget: "string", default: "4 MIN READ" }
+      - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "artists"
+    label: "Artists"
+    folder: "frontend/src/content/artists"
+    create: true
+    extension: "md"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Location", name: "location", widget: "string" }
+      - { label: "Portrait", name: "portrait", widget: "image", default: "/images/artist-spotlight.jpg" }
+      - { label: "Bio", name: "bio", widget: "text" }
+
+  - name: "videos"
+    label: "Studio Films"
+    folder: "frontend/src/content/videos"
+    create: true
+    extension: "md"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["LIVE SESSIONS", "CRATE DIGS", "STUDIO BREAKDOWNS", "FESTIVAL DOCS"] }
+      - { label: "City", name: "city", widget: "string" }
+      - { label: "Duration Label", name: "durationLabel", widget: "string", default: "00:03:22" }
+      - { label: "Duration Seconds", name: "durationSec", widget: "number", default: 202 }
+      - { label: "Poster", name: "poster", widget: "image", default: "/images/cover-session.jpg" }
+      - { label: "Caption", name: "caption", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }

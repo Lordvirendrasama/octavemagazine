@@ -1,0 +1,153 @@
+import { SITE_CONFIG } from '../config/site';
+
+export interface UnifiedArticle {
+  slug: string;
+  href: string;
+  kind: 'review' | 'story';
+  category: string;
+  subCategory?: string;
+  title: string;
+  subheading: string;
+  artist?: string;
+  label?: string;
+  city?: string;
+  author: string;
+  authorRole?: string;
+  publishDate: string;
+  readTime: string;
+  heroImage: string;
+  atmosphereBg: string;
+  atmosphereInk: string;
+  score?: number;
+  essential?: boolean;
+  format?: string;
+  genre?: string;
+  bpm?: number;
+  pullQuote?: string;
+  spotifyUrl?: string;
+  embedVideoUrl?: string;
+  embedAudioUrl?: string;
+  artistSlug?: string;
+  issueNumber?: number;
+  featured: boolean;
+  trending: boolean;
+  relatedSlugs: string[];
+  isDemo: boolean;
+  bodyHtml?: string;
+  galleryImages?: string[];
+}
+
+export function mapWorkerArticleToUnified(raw: Record<string, any>): UnifiedArticle {
+  const slug = String(raw.slug || raw.id || '');
+  const kind: 'review' | 'story' = raw.kind === 'review' ? 'review' : 'story';
+  const category = String(raw.category || (kind === 'review' ? 'REVIEW' : 'FEATURE')).toUpperCase();
+  const bodyHtml =
+    typeof raw.contentHtml === 'string'
+      ? raw.contentHtml
+      : typeof raw.body === 'string'
+        ? raw.body
+        : typeof raw.contentMarkdown === 'string'
+          ? raw.contentMarkdown
+          : undefined;
+
+  return {
+    slug,
+    href: kind === 'review' ? `/reviews/${slug}` : `/story/${slug}`,
+    kind,
+    category,
+    subCategory: raw.subCategory || (kind === 'review' ? raw.format || 'ALBUM' : undefined),
+    title: String(raw.title || 'Untitled Dispatch'),
+    subheading: String(raw.subheading || raw.excerpt || raw.summary || ''),
+    artist: raw.artist,
+    label: raw.label,
+    city: raw.city,
+    author: String(raw.author || 'OCTAVE Desk'),
+    authorRole: raw.authorRole,
+    publishDate: String(raw.publishDate || raw.publishedAt || new Date().toISOString().slice(0, 10)),
+    readTime: String(raw.readTime || '4 MIN READ'),
+    heroImage: String(raw.heroImage || raw.cover || '/images/issue-cover.jpg'),
+    atmosphereBg: String(raw.atmosphereBg || '#141414'),
+    atmosphereInk: String(raw.atmosphereInk || '#ffffff'),
+    score: typeof raw.score === 'number' ? raw.score : undefined,
+    essential: Boolean(raw.essential),
+    format: raw.format,
+    genre: raw.genre,
+    bpm: typeof raw.bpm === 'number' ? raw.bpm : undefined,
+    pullQuote: raw.pullQuote,
+    spotifyUrl: raw.spotifyUrl,
+    embedVideoUrl: raw.embedVideoUrl,
+    embedAudioUrl: raw.embedAudioUrl,
+    artistSlug: raw.artistSlug,
+    issueNumber: typeof raw.issueNumber === 'number' ? raw.issueNumber : 2,
+    featured: Boolean(raw.featured),
+    trending: Boolean(raw.trending),
+    relatedSlugs: Array.isArray(raw.relatedSlugs) ? raw.relatedSlugs : [],
+    isDemo: Boolean(raw.isDemo),
+    bodyHtml,
+    galleryImages: Array.isArray(raw.galleryImages) ? raw.galleryImages : [],
+  };
+}
+
+export async function fetchWorkerArticles(limit = 50): Promise<UnifiedArticle[]> {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles?limit=${limit}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (!Array.isArray(data?.articles) || data.articles.length === 0) return [];
+    return data.articles
+      .map((item: Record<string, any>) => mapWorkerArticleToUnified(item))
+      .filter((a: UnifiedArticle) => Boolean(a.slug));
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchWorkerArticleBySlug(slug: string): Promise<UnifiedArticle | null> {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles/${encodeURIComponent(slug)}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const raw = data?.article || data;
+    if (!raw || !raw.slug) return null;
+    return mapWorkerArticleToUnified(raw);
+  } catch {
+    return null;
+  }
+}
+
+export async function getAllEditorialItems(): Promise<UnifiedArticle[]> {
+  const workerItems = await fetchWorkerArticles(50);
+  return workerItems.sort((a, b) => b.publishDate.localeCompare(a.publishDate));
+}
+
+async function fetchWorkerList<T = any>(endpoint: string, key: string): Promise<T[]> {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}${endpoint}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const list = data?.[key];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchWorkerArtists() {
+  return fetchWorkerList<any>('/api/public/artists', 'artists');
+}
+
+export async function fetchWorkerPlaylists() {
+  return fetchWorkerList<any>('/api/public/playlists', 'playlists');
+}
+
+export async function fetchWorkerIssues() {
+  return fetchWorkerList<any>('/api/public/issues', 'issues');
+}
+
+export async function fetchWorkerTop10() {
+  return fetchWorkerList<any>('/api/public/top10', 'issues');
+}
+
+export async function fetchWorkerReviews() {
+  return fetchWorkerList<any>('/api/public/reviews', 'reviews');
+}

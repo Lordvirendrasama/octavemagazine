@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" preserveAspectRatio="xMidYMid slice">
+  <rect width="720" height="960" fill="#0b1538"/>
+  <rect x="48" y="64" width="624" height="832" rx="22" fill="#f7f3eb"/>
+  <text x="88" y="210" font-family="Impact, sans-serif" font-size="112" fill="#0b1538" letter-spacing="-3">PLAY</text>
+  <text x="88" y="330" font-family="Impact, sans-serif" font-size="118" fill="#ff671f" letter-spacing="-3">RAGAS</text>
+  <text x="88" y="415" font-family="sans-serif" font-weight="800" font-size="38" fill="#046a38" letter-spacing="3">NOT ALGORITHMS</text>
+  <circle cx="360" cy="645" r="158" fill="#0b1538"/>
+  <circle cx="360" cy="645" r="110" fill="none" stroke="#ff671f" stroke-width="6" stroke-dasharray="14 10"/>
+  <circle cx="360" cy="645" r="42" fill="#046a38"/>
+</svg>

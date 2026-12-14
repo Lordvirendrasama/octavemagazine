@@ -1,0 +1,152 @@
+{
+  "issueNumber": 2,
+  "issueLabel": "ISSUE 02 // DEC 2026",
+  "dateLabel": "WEEK OF DEC 07, 2026",
+  "editorNote": "Ten global releases, tape cuts, and live sessions defining our international rotation.",
+  "tracks": [
+    {
+      "rank": 1,
+      "prevRank": 3,
+      "title": "Kamogawa Dawn Study",
+      "artist": "Aoi Takahashi & Kamo Quartet",
+      "album": "Paper & Magnetic Tension",
+      "raga": "Kyoto · Felt Piano",
+      "genre": "Chamber Jazz",
+      "bpm": 108,
+      "cover": "/images/cover-studio.jpg",
+      "blurb": "Wool-muted upright strings & Studer A80 tape saturation ascending to #1.",
+      "readerVotes": 1640
+    },
+    {
+      "rank": 2,
+      "prevRank": 1,
+      "title": "Third Mainland Pulse",
+      "artist": "Tunde Okafor Collective",
+      "album": "Eko Modular Suites",
+      "raga": "Lagos · Polyrhythm",
+      "genre": "Afro-Synth",
+      "bpm": 122,
+      "cover": "/images/cover-synth.jpg",
+      "blurb": "Talking drum envelope-following modular basslines from Surulere to South London.",
+      "readerVotes": 1525
+    },
+    {
+      "rank": 3,
+      "prevRank": null,
+      "title": "Concrete Acoustic 01",
+      "artist": "Klara Weiss Trio",
+      "album": "Subterranean Glass",
+      "raga": "Berlin · Dub Press",
+      "genre": "Dub Techno",
+      "bpm": 116,
+      "cover": "/images/cover-vinyl.jpg",
+      "blurb": "Highest new entry—four-foot steel spring reverb and bowed upright bass.",
+      "readerVotes": 1410
+    },
+    {
+      "rank": 4,
+      "prevRank": 2,
+      "title": "Avenida Breakdown",
+      "artist": "Grupo Rua Nova",
+      "album": "Asphalt & Rhodes",
+      "raga": "São Paulo · Rhodes",
+      "genre": "Samba Jazz",
+      "bpm": 114,
+      "cover": "/images/cover-session.jpg",
+      "blurb": "Dry suitcase Rhodes crunch tracked live around one vintage RCA ribbon mic.",
+      "readerVotes": 1280
+    },
+    {
+      "rank": 5,
+      "prevRank": 8,
+      "title": "Harbor Mist Overtones",
+      "artist": "Nora Lindqvist Ensemble",
+      "album": "Fjord Resonators",
+      "raga": "Oslo · Brass",
+      "genre": "Modern Classical",
+      "bpm": 96,
+      "cover": "/images/cover-listening.jpg",
+      "blurb": "Slow valve-horn swells recorded inside an empty concrete grain silo.",
+      "readerVotes": 1145
+    },
+    {
+      "rank": 6,
+      "prevRank": 5,
+      "title": "Peckham Midnight Patch",
+      "artist": "Tunde Okafor Collective",
+      "album": "Eko Modular Suites",
+      "raga": "London · Synth",
+      "genre": "Modular Brass",
+      "bpm": 124,
+      "cover": "/images/cover-synth.jpg",
+      "blurb": "Clockless analog arpeggios battling dual close-miked trumpets.",
+      "readerVotes": 1030
+    },
+    {
+      "rank": 7,
+      "prevRank": null,
+      "title": "Bias Current No. 4",
+      "artist": "Aoi Takahashi & Kamo Quartet",
+      "album": "Paper & Magnetic Tension",
+      "raga": "Kyoto · 5/4 Meter",
+      "genre": "Electroacoustic",
+      "bpm": 104,
+      "cover": "/images/cover-studio.jpg",
+      "blurb": "Two quarter-inch loops drifting slowly out of phase in oak hall air.",
+      "readerVotes": 985
+    },
+    {
+      "rank": 8,
+      "prevRank": 4,
+      "title": "Lathe Cut No. 7",
+      "artist": "Klara Weiss Trio",
+      "album": "Subterranean Glass",
+      "raga": "Berlin · Minimal",
+      "genre": "Minimal Dub",
+      "bpm": 118,
+      "cover": "/images/cover-vinyl.jpg",
+      "blurb": "Sub-octave acoustic sustain designed strictly for horn loudspeakers.",
+      "readerVotes": 910
+    },
+    {
+      "rank": 9,
+      "prevRank": 10,
+      "title": "Morning Concrete",
+      "artist": "Grupo Rua Nova",
+      "album": "Asphalt & Rhodes",
+      "raga": "São Paulo · Pocket",
+      "genre": "Fusion",
+      "bpm": 110,
+      "cover": "/images/cover-session.jpg",
+      "blurb": "Crisp cuíca dialogue and unhurried jazz snare ghost notes.",
+      "readerVotes": 845
+    },
+    {
+      "rank": 10,
+      "prevRank": 7,
+      "title": "Diffuser Meditation",
+      "artist": "Mori Acoustic Lab",
+      "album": "Listening Room 09",
+      "raga": "Tokyo · Spatial",
+      "genre": "Ambient",
+      "bpm": 84,
+      "cover": "/images/cover-listening.jpg",
+      "blurb": "Binaural field recording built for museum benches and quiet mornings.",
+      "readerVotes": 790
+    }
+  ],
+  "canonLists": [
+    {
+      "id": "world-studio-craft",
+      "title": "ESSENTIAL STUDIO CRAFT RECORDS FOR WORKING MUSICIANS",
+      "subtitle": "GLOBAL CANON // 1971–2026",
+      "items": [
+        { "rank": 1, "title": "Green", "artist": "Hiroshi Yoshimura", "year": "1986", "note": "Minimalist Japanese FM synthesis tuned like open sunlit architecture." },
+        { "rank": 2, "title": "Paper & Magnetic Tension", "artist": "Aoi Takahashi & Kamo Quartet", "year": "2026", "note": "Prepared upright strings captured pure on quarter-inch Studer tape." },
+        { "rank": 3, "title": "Computer World", "artist": "Kraftwerk", "year": "1981", "note": "Custom Düsseldorf sequencer discipline that reshaped every studio worldwide." },
+        { "rank": 4, "title": "Clube da Esquina", "artist": "Milton Nascimento & Lô Borges", "year": "1972", "note": "Harmonic daring and acoustic layering out of Minas Gerais." },
+        { "rank": 5, "title": "Zombie", "artist": "Fela Kuti", "year": "1976", "note": "Twelve minutes of unstoppable polyrhythmic horn architecture from Lagos." }
+      ]
+    }
+  ]
+}

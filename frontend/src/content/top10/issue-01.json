@@ -1,0 +1,74 @@
+{
+  "issueNumber": 1,
+  "issueLabel": "ISSUE 01 // NOV 2026",
+  "dateLabel": "WEEK OF NOV 30, 2026",
+  "editorNote": "Inaugural global desk rankings: Lagos polyrhythms, Berlin lathe cuts, and São Paulo Rhodes.",
+  "tracks": [
+    {
+      "rank": 1,
+      "prevRank": null,
+      "title": "Third Mainland Pulse",
+      "artist": "Tunde Okafor Collective",
+      "album": "Eko Modular Suites",
+      "raga": "Lagos · Polyrhythm",
+      "genre": "Afro-Synth",
+      "bpm": 122,
+      "cover": "/images/cover-synth.jpg",
+      "blurb": "Opened Issue 01 at #1 with unanimous global ballots.",
+      "readerVotes": 1310
+    },
+    {
+      "rank": 2,
+      "prevRank": null,
+      "title": "Avenida Breakdown",
+      "artist": "Grupo Rua Nova",
+      "album": "Asphalt & Rhodes",
+      "raga": "São Paulo · Rhodes",
+      "genre": "Samba Jazz",
+      "bpm": 114,
+      "cover": "/images/cover-session.jpg",
+      "blurb": "Electric piano brass fusion cut live without headphones.",
+      "readerVotes": 1185
+    },
+    {
+      "rank": 3,
+      "prevRank": null,
+      "title": "Kamogawa Dawn Study",
+      "artist": "Aoi Takahashi & Kamo Quartet",
+      "album": "Paper & Magnetic Tension",
+      "raga": "Kyoto · Felt Piano",
+      "genre": "Chamber Jazz",
+      "bpm": 108,
+      "cover": "/images/cover-studio.jpg",
+      "blurb": "Acoustic purity straight off uncalibrated quarter-inch tape.",
+      "readerVotes": 1120
+    },
+    {
+      "rank": 4,
+      "prevRank": null,
+      "title": "Lathe Cut No. 7",
+      "artist": "Klara Weiss Trio",
+      "album": "Subterranean Glass",
+      "raga": "Berlin · Minimal",
+      "genre": "Minimal Dub",
+      "bpm": 118,
+      "cover": "/images/cover-vinyl.jpg",
+      "blurb": "Kreuzberg sub-bass meditation pressed directly to translucent wax.",
+      "readerVotes": 960
+    },
+    {
+      "rank": 5,
+      "prevRank": null,
+      "title": "Peckham Midnight Patch",
+      "artist": "Tunde Okafor Collective",
+      "album": "Eko Modular Suites",
+      "raga": "London · Synth",
+      "genre": "Modular Brass",
+      "bpm": 124,
+      "cover": "/images/cover-synth.jpg",
+      "blurb": "Live voltage modulation meeting South London horns.",
+      "readerVotes": 890
+    }
+  ],
+  "canonLists": []
+}

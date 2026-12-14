@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import RagaLayout from '../../layouts/RagaLayout.astro';
+import ReviewReader from '../../components/ReviewReader';
+import { SITE_CONFIG } from '../../config/site';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  return reviews.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  name: `${entry.data.artist} — ${entry.data.title}`,
+  reviewBody: entry.data.excerpt,
+  datePublished: entry.data.releaseDate,
+  author: { '@type': 'Person', name: entry.data.author },
+  reviewRating: { '@type': 'Rating', ratingValue: entry.data.score, bestRating: 10 },
+};
+---
+
+<RagaLayout
+  title={`${entry.data.artist} — ${entry.data.title} | ${SITE_CONFIG.brandName}`}
+  description={entry.data.excerpt}
+  ogImage={entry.data.cover}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <ReviewReader
+    client:load
+    id={entry.id}
+    title={entry.data.title}
+    artist={entry.data.artist}
+    label={entry.data.label}
+    city={entry.data.city}
+    format={entry.data.format}
+    releaseDate={entry.data.releaseDate}
+    score={entry.data.score}
+    essential={entry.data.essential}
+    genre={entry.data.genre}
+    ragaMood={entry.data.ragaMood}
+    bpm={entry.data.bpm}
+    cover={entry.data.cover}
+    author={entry.data.author}
+    readTime={entry.data.readTime}
+    excerpt={entry.data.excerpt}
+    spotifyUrl={entry.data.spotifyUrl}
+    atmosphereBg={entry.data.accentColor || '#141414'}
+    isDemo={entry.data.isDemo}
+    keyMoments={entry.data.keyMoments}
+    splitVerdict={entry.data.splitVerdict}
+    tracklist={entry.data.tracklist}
+  >
+    <Content />
+  </ReviewReader>
+</RagaLayout>

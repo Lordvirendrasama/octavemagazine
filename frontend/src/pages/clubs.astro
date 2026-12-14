@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import RagaLayout from '../layouts/RagaLayout.astro';
+import EventRsvpCard, { type EventItem } from '../components/EventRsvpCard';
+import GlobalRadarMap from '../components/GlobalRadarMap';
+import { GPSBadge } from '../components/RagaPrimitives';
+import { SITE_CONFIG } from '../config/site';
+
+const rawEvents = await getCollection('events');
+const events: EventItem[] = [...rawEvents]
+  .sort((a, b) => a.data.index.localeCompare(b.data.index))
+  .map((e) => ({
+    id: e.id,
+    ...e.data,
+  }));
+---
+
+<RagaLayout title={`Listening Rooms & Clubs — ${SITE_CONFIG.brandName}`}>
+  <section class="theme-page border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">SOUND ROOMS // LIVE GATHERINGS</div>
+      <h1 class="font-display-octave mt-2 text-5xl sm:text-7xl">GLOBAL LISTENING ROOMS</h1>
+      <p class="mt-2 max-w-xl font-editorial text-lg theme-secondary">
+        Hi-fi playback salons, tape clinics, and live sessions across international cities.
+      </p>
+      <div class="mt-6">
+        <GPSBadge
+          client:load
+          label="CHAPTER 01 // FEATURED ROOM"
+          lat={events[0]?.lat}
+          lng={events[0]?.lng}
+          city={`${events[0]?.venue}, ${events[0]?.city}`}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="theme-subtle px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl space-y-10">
+      <GlobalRadarMap client:load />
+
+      <div>
+        <div class="mb-6 border-b theme-border pb-4">
+          <div class="font-mono text-[10px] font-bold tracking-[0.18em] text-[#ef0035]">UPCOMING SCHEDULE // RSVP</div>
+          <h2 class="font-display-octave mt-1 text-3xl sm:text-5xl">SOUND ROOM GATHERINGS</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {events.map((ev) => (
+            <EventRsvpCard client:load event={ev} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</RagaLayout>

@@ -1,0 +1,18 @@
+{
+  "issueNumber": 2,
+  "editionCode": "VOL. 02 // WINTER 2026",
+  "title": "THE ARCHITECTURE OF SOUND",
+  "subtitle": "Studios, Magnetic Tension & Physical Listening Spaces Worldwide",
+  "coverImage": "/images/issue-cover.jpg",
+  "atmosphereBg": "#162922",
+  "releaseDate": "DECEMBER 2026",
+  "description": "Our flagship world edition examining how artists from Kyoto, Lagos, Berlin, and São Paulo capture acoustic air, stage illumination, and independent tactile releases.",
+  "current": true,
+  "featuredStories": [
+    { "title": "Sculpted Air: Inside Contemporary Studio Architecture", "category": "INTERVIEW", "href": "/story/sculpted-air-studio-architecture" },
+    { "title": "Paper & Magnetic Tension — Aoi Takahashi", "category": "ALBUM REVIEW · 9.4", "href": "/reviews/paper-magnetic-tension" },
+    { "title": "Brutalist Concrete & Knitwear", "category": "CULTURE", "href": "/story/brutalist-listening-dress" },
+    { "title": "Chromatic Haze: Architectural Light Craft", "category": "PHOTOGRAPHY", "href": "/story/midnight-stage-lighting" }
+  ],
+  "isDemo": true
+}

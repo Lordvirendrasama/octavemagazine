@@ -1,0 +1,18 @@
+{
+  "title": "OCTAVE SELECTS 02: POLYRHYTHMIC MODULAR & BRASS",
+  "curator": "Adaeze Nwosu",
+  "curatorRole": "Lagos / London Desk",
+  "genreTag": "AFRO-SYNTH / FUSION",
+  "description": "Demonstration curation built for live club rigs—raw hardware synth arpeggios locked beside brass stabs and polyrhythmic drums.",
+  "coverImage": "/images/cover-synth.jpg",
+  "atmosphereBg": "#162b22",
+  "spotifyUrl": "https://open.spotify.com",
+  "bandcampUrl": "https://bandcamp.com",
+  "featured": true,
+  "isDemo": true,
+  "tracks": [
+    { "title": "Third Mainland Pulse", "artist": "Tunde Okafor Collective", "duration": "04:40" },
+    { "title": "Avenida Breakdown", "artist": "Grupo Rua Nova", "duration": "04:12" },
+    { "title": "Peckham Midnight Patch", "artist": "Tunde Okafor Collective", "duration": "05:06" }
+  ]
+}
