@@ -6,6 +6,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from 'motion/react';
+import { SITE_CONFIG } from '../config/site';
 
 /**
  * Simple, steady, single-direction horizontal frequency ribbon.
@@ -32,6 +33,27 @@ export function KineticMarquee({
   const baseX = useMotionValue(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [halfWidth, setHalfWidth] = useState(0);
+  const [enabled, setEnabled] = useState(true);
+  const [livePhrases, setLivePhrases] = useState<string[]>(phrases);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (typeof data.marqueeEnabled === 'boolean') {
+          setEnabled(data.marqueeEnabled);
+        }
+        if (Array.isArray(data.marqueeItems) && data.marqueeItems.length > 0) {
+          setLivePhrases(data.marqueeItems.map((item: unknown) => String(item).trim()).filter(Boolean));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const measure = () => {
@@ -42,7 +64,9 @@ export function KineticMarquee({
     measure();
     window.addEventListener('resize', measure, { passive: true });
     return () => window.removeEventListener('resize', measure);
-  }, [phrases]);
+  }, [livePhrases, enabled]);
+
+  if (!enabled) return null;
 
   useAnimationFrame((_, delta) => {
     if (shouldReduceMotion || !halfWidth) return;
@@ -65,7 +89,7 @@ export function KineticMarquee({
 
   const dotColor = theme === 'red' ? 'bg-black' : 'bg-[#ef0035]';
 
-  const items = [...phrases, ...phrases];
+  const items = [...livePhrases, ...livePhrases];
 
   return (
     <MotionConfig reducedMotion="user">

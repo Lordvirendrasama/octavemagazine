@@ -9,7 +9,13 @@ export const SITE_CONFIG = {
   prEmail: 'press@octavejournal.com',
   location: 'London · Tokyo · Berlin · Lagos · São Paulo · New York',
   tagline: 'MUSIC. CULTURE. PEOPLE. Longform criticism, artist portraits, studio breakdowns, and global sound culture.',
-  backendUrl: (typeof import.meta !== 'undefined' && import.meta.env?.PUBLIC_BACKEND_URL) || 'https://octave-magazine-engine.viren389.workers.dev',
+  backendUrl:
+    (typeof import.meta !== 'undefined' &&
+      (import.meta.env?.PUBLIC_API_URL ||
+        import.meta.env?.VITE_API_URL ||
+        import.meta.env?.NEXT_PUBLIC_API_URL ||
+        import.meta.env?.PUBLIC_BACKEND_URL)) ||
+    'https://octave-magazine-engine.viren389.workers.dev',
   /**
    * Paste your official Spotify playlist URL below (or connect directly via Backend Studio :4600).
    */

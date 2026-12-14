@@ -33,26 +33,27 @@ export default function NewsletterSignup({
     setStatus('submitting');
     setMsg('');
     try {
-      localStorage.setItem('octave-newsletter-email', clean);
-      await fetch(`${SITE_CONFIG.backendUrl}/api/public/submissions`, {
+      const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          artist: clean,
-          title: 'Newsletter Subscription — STAY IN FREQUENCY',
-          format: 'NEWSLETTER',
-          city: 'Global Reader',
-          raga: 'Newsletter',
-          link: window.location.origin,
-          notes: 'Subscribed via OCTAVE Magazine frontend newsletter form.',
+          email: clean,
+          source: 'website',
         }),
-      }).catch(() => {});
-      setStatus('done');
-      setMsg(`Confirmed — ${clean} is tuned in.`);
-      setEmail('');
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        localStorage.setItem('octave-newsletter-email', clean);
+        setStatus('done');
+        setMsg(`Confirmed — ${clean} is tuned in.`);
+        setEmail('');
+      } else {
+        setStatus('error');
+        setMsg(data?.error || 'Could not subscribe. Check your email and try again.');
+      }
     } catch {
-      setStatus('done');
-      setMsg(`Saved locally — ${clean} tuned in.`);
+      setStatus('error');
+      setMsg('Network error. Please try again in a moment.');
     }
   };
 
