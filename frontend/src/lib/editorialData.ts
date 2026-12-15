@@ -37,6 +37,36 @@ export interface UnifiedArticle {
   galleryImages?: string[];
 }
 
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  ndash: '–',
+  mdash: '—',
+  hellip: '…',
+};
+
+export function decodeHtmlEntities(input: string): string {
+  if (!input || !input.includes('&')) return input;
+  return input
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const code = Number(dec);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
+    .replace(/&([a-zA-Z]+);/g, (full, name) => NAMED_ENTITIES[name.toLowerCase()] ?? full);
+}
+
 export function mapWorkerArticleToUnified(raw: Record<string, any>): UnifiedArticle {
   const slug = String(raw.slug || raw.id || '');
   const kind: 'review' | 'story' = raw.kind === 'review' ? 'review' : 'story';
@@ -56,13 +86,13 @@ export function mapWorkerArticleToUnified(raw: Record<string, any>): UnifiedArti
     kind,
     category,
     subCategory: raw.subCategory || (kind === 'review' ? raw.format || 'ALBUM' : undefined),
-    title: String(raw.title || 'Untitled Dispatch'),
-    subheading: String(raw.subheading || raw.excerpt || raw.summary || ''),
-    artist: raw.artist,
-    label: raw.label,
-    city: raw.city,
-    author: String(raw.author || 'OCTAVE Desk'),
-    authorRole: raw.authorRole,
+    title: decodeHtmlEntities(String(raw.title || 'Untitled Dispatch')),
+    subheading: decodeHtmlEntities(String(raw.subheading || raw.excerpt || raw.summary || '')),
+    artist: raw.artist ? decodeHtmlEntities(String(raw.artist)) : undefined,
+    label: raw.label ? decodeHtmlEntities(String(raw.label)) : undefined,
+    city: raw.city ? decodeHtmlEntities(String(raw.city)) : undefined,
+    author: decodeHtmlEntities(String(raw.author || 'OCTAVE Desk')),
+    authorRole: raw.authorRole ? decodeHtmlEntities(String(raw.authorRole)) : undefined,
     publishDate: String(raw.publishDate || raw.publishedAt || new Date().toISOString().slice(0, 10)),
     readTime: String(raw.readTime || '4 MIN READ'),
     heroImage: String(raw.heroImage || raw.cover || '/images/issue-cover.jpg'),
@@ -71,9 +101,9 @@ export function mapWorkerArticleToUnified(raw: Record<string, any>): UnifiedArti
     score: typeof raw.score === 'number' ? raw.score : undefined,
     essential: Boolean(raw.essential),
     format: raw.format,
-    genre: raw.genre,
+    genre: raw.genre ? decodeHtmlEntities(String(raw.genre)) : undefined,
     bpm: typeof raw.bpm === 'number' ? raw.bpm : undefined,
-    pullQuote: raw.pullQuote,
+    pullQuote: raw.pullQuote ? decodeHtmlEntities(String(raw.pullQuote)) : undefined,
     spotifyUrl: raw.spotifyUrl,
     embedVideoUrl: raw.embedVideoUrl,
     embedAudioUrl: raw.embedAudioUrl,
