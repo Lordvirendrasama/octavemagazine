@@ -88,13 +88,18 @@ export function mapWorkerArticleToUnified(raw: Record<string, any>): UnifiedArti
   };
 }
 
-export async function fetchWorkerArticles(limit = 50, category?: string): Promise<UnifiedArticle[]> {
+async function fetchNoStore(url: string, timeoutMs = 4500): Promise<Response> {
+  return fetch(url, {
+    cache: 'no-store',
+    signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(timeoutMs) : undefined,
+  });
+}
+
+export async function fetchWorkerArticles(limit = 30, category?: string): Promise<UnifiedArticle[]> {
   try {
     const params = new URLSearchParams({ limit: String(limit) });
     if (category) params.set('category', category);
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles?${params.toString()}`, {
-      cache: 'no-store',
-    });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/articles?${params.toString()}`);
     if (!res.ok) return [];
     const data = await res.json();
     if (!Array.isArray(data?.articles) || data.articles.length === 0) return [];
@@ -108,9 +113,7 @@ export async function fetchWorkerArticles(limit = 50, category?: string): Promis
 
 export async function fetchWorkerArticleBySlug(slug: string): Promise<UnifiedArticle | null> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles/${encodeURIComponent(slug)}`, {
-      cache: 'no-store',
-    });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/articles/${encodeURIComponent(slug)}`);
     if (!res.ok) return null;
     const data = await res.json();
     const raw = data?.article || data;
@@ -145,13 +148,9 @@ export interface PublicSettings {
 
 export async function fetchWorkerSettings(): Promise<PublicSettings | null> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/settings`, {
-      cache: 'no-store',
-    });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/settings`);
     if (res.ok) return await res.json();
-    const fallback = await fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, {
-      cache: 'no-store',
-    });
+    const fallback = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/site-config`);
     return fallback.ok ? await fallback.json() : null;
   } catch {
     return null;
@@ -170,9 +169,7 @@ export async function fetchWorkerArtists(tier?: string, q?: string) {
 
 export async function fetchWorkerArtistBySlug(slug: string): Promise<any | null> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/artists/${encodeURIComponent(slug)}`, {
-      cache: 'no-store',
-    });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/artists/${encodeURIComponent(slug)}`);
     if (!res.ok) return null;
     const data = await res.json();
     return data?.artist || data || null;
@@ -191,7 +188,7 @@ export async function fetchWorkerIssues() {
 
 export async function fetchWorkerTop10() {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/top-10`, { cache: 'no-store' });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/top-10`);
     if (!res.ok) return [];
     const data = await res.json();
     if (Array.isArray(data?.entries)) return data.entries;
@@ -212,7 +209,7 @@ export async function fetchWorkerVideos() {
 
 export async function fetchWorkerClubs(): Promise<{ rooms: any[]; events: any[] }> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/clubs`, { cache: 'no-store' });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}/api/public/clubs`);
     if (!res.ok) return { rooms: [], events: [] };
     const data = await res.json();
     return {
@@ -224,14 +221,14 @@ export async function fetchWorkerClubs(): Promise<{ rooms: any[]; events: any[] 
   }
 }
 
-export async function getAllEditorialItems(): Promise<UnifiedArticle[]> {
-  const workerItems = await fetchWorkerArticles(50);
+export async function getAllEditorialItems(limit = 30): Promise<UnifiedArticle[]> {
+  const workerItems = await fetchWorkerArticles(limit);
   return workerItems.sort((a, b) => b.publishDate.localeCompare(a.publishDate));
 }
 
 async function fetchWorkerList<T = any>(endpoint: string, key: string): Promise<T[]> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}${endpoint}`, { cache: 'no-store' });
+    const res = await fetchNoStore(`${SITE_CONFIG.backendUrl}${endpoint}`);
     if (!res.ok) return [];
     const data = await res.json();
     const list = data?.[key];

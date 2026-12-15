@@ -27,7 +27,7 @@ const HOMEPAGE_CHAPTERS = [
 ];
 
 const [editorialItems, artists, rawPlaylists, rawIssues, rawTop10] = await Promise.all([
-  getAllEditorialItems(),
+  getAllEditorialItems(18),
   fetchWorkerArtists(),
   fetchWorkerPlaylists(),
   fetchWorkerIssues(),
@@ -52,7 +52,7 @@ const playlists: PlaylistItem[] = rawPlaylists;
 const top10Issues: Top10Issue[] = rawTop10;
 ---
 
-<RagaLayout darkHeader={true}>
+<RagaLayout darkHeader={true} editorialItems={editorialItems} artists={artists}>
   <!-- ===================================================================== -->
   <!-- 1. IMMERSIVE DIGITAL COVER HERO (Adaptive Black + Natural Color)      -->
   <!-- ===================================================================== -->
@@ -155,7 +155,7 @@ const top10Issues: Top10Issue[] = rawTop10;
                       <div class="truncate font-mono text-[10px] theme-muted">{rev.artist}</div>
                     </div>
                   </div>
-                  {rev.score && <ScoreDial client:load score={rev.score} size={40} />}
+                  {rev.score && <ScoreDial client:visible score={rev.score} size={40} />}
                 </a>
               ))}
             </div>
@@ -240,11 +240,11 @@ const top10Issues: Top10Issue[] = rawTop10;
         </a>
       </div>
 
-      <PlaylistShowcase client:load playlists={playlists} compact={true} />
+      <PlaylistShowcase client:visible playlists={playlists} compact={true} />
 
       <div class="mt-10 grid grid-cols-1 gap-8 border-t theme-border pt-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <SpotifySection client:load compact={true} />
+          <SpotifySection client:visible compact={true} />
         </div>
         <div class="theme-card border p-5 sm:p-6 lg:col-span-7">
           <div class="mb-4 flex items-end justify-between">
@@ -254,7 +254,7 @@ const top10Issues: Top10Issue[] = rawTop10;
             </div>
             <a href="/top-10" class="font-mono text-xs font-bold text-[#ef0035] hover:underline">FULL CHART →</a>
           </div>
-          <Top10Widget client:load issues={top10Issues} compact={true} />
+          <Top10Widget client:visible issues={top10Issues} compact={true} />
         </div>
       </div>
     </div>
@@ -463,7 +463,7 @@ const top10Issues: Top10Issue[] = rawTop10;
         </p>
       </div>
       <div class="w-full max-w-md bg-[#09090b] p-4 shadow-xl sm:p-5">
-        <NewsletterSignup client:load compact={true} surface="dark" />
+        <NewsletterSignup client:visible compact={true} surface="dark" />
       </div>
     </div>
   </section>

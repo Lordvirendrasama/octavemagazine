@@ -13,6 +13,8 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
   darkHeader?: boolean;
+  editorialItems?: Awaited<ReturnType<typeof getAllEditorialItems>>;
+  artists?: Awaited<ReturnType<typeof fetchWorkerArtists>>;
 }
 
 const {
@@ -22,12 +24,18 @@ const {
   ogType = 'website',
   jsonLd,
   darkHeader = false,
+  editorialItems: passedEditorialItems,
+  artists: passedArtists,
 } = Astro.props;
+
+if (Astro.response) {
+  Astro.response.headers.set('Cache-Control', 'public, s-maxage=15, stale-while-revalidate=60');
+}
 
 const canonicalUrl = Astro.url?.href || `https://${SITE_CONFIG.domain}/`;
 const [editorialItems, artists] = await Promise.all([
-  getAllEditorialItems(),
-  fetchWorkerArtists(),
+  passedEditorialItems ? Promise.resolve(passedEditorialItems) : getAllEditorialItems(20),
+  passedArtists ? Promise.resolve(passedArtists) : fetchWorkerArtists(),
 ]);
 
 const searchItems: SearchItem[] = [
@@ -60,6 +68,8 @@ const orgSchema = jsonLd || {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href={SITE_CONFIG.backendUrl} crossorigin />
+    <link rel="dns-prefetch" href={SITE_CONFIG.backendUrl} />
     <script is:inline>
       (() => {
         const readTheme = () => {
