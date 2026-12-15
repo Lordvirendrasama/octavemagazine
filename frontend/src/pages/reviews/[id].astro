@@ -1,63 +1,112 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import RagaLayout from '../../layouts/RagaLayout.astro';
 import ReviewReader from '../../components/ReviewReader';
+import { fetchWorkerArticleBySlug } from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
 
-export async function getStaticPaths() {
-  const reviews = await getCollection('reviews');
-  return reviews.map((entry) => ({
-    params: { id: entry.id },
-    props: { entry },
-  }));
+const { id = '' } = Astro.params;
+const workerReview = id ? await fetchWorkerArticleBySlug(id) : null;
+const entry = !workerReview && id ? await getEntry('reviews', id) : null;
+
+if (!workerReview && !entry) {
+  return Astro.redirect('/404', 404);
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+
+const reviewData = workerReview
+  ? {
+      id: workerReview.slug,
+      title: workerReview.title,
+      artist: workerReview.artist || workerReview.author || 'OCTAVE Artist',
+      label: workerReview.label || 'Independent',
+      city: workerReview.city || 'Global',
+      format: workerReview.format || 'ALBUM',
+      releaseDate: workerReview.publishDate,
+      score: workerReview.score ?? 8.5,
+      essential: Boolean(workerReview.essential),
+      genre: workerReview.genre || 'Music',
+      ragaMood: workerReview.subCategory || 'Editorial',
+      bpm: workerReview.bpm,
+      cover: workerReview.heroImage,
+      author: workerReview.author,
+      readTime: workerReview.readTime,
+      excerpt: workerReview.subheading,
+      spotifyUrl: workerReview.spotifyUrl,
+      atmosphereBg: workerReview.atmosphereBg || '#141414',
+      isDemo: workerReview.isDemo,
+      bodyHtml: workerReview.bodyHtml || '',
+    }
+  : {
+      id: entry!.id,
+      title: entry!.data.title,
+      artist: entry!.data.artist,
+      label: entry!.data.label,
+      city: entry!.data.city,
+      format: entry!.data.format,
+      releaseDate: entry!.data.releaseDate,
+      score: entry!.data.score,
+      essential: entry!.data.essential,
+      genre: entry!.data.genre,
+      ragaMood: entry!.data.ragaMood,
+      bpm: entry!.data.bpm,
+      cover: entry!.data.cover,
+      author: entry!.data.author,
+      readTime: entry!.data.readTime,
+      excerpt: entry!.data.excerpt,
+      spotifyUrl: entry!.data.spotifyUrl,
+      atmosphereBg: entry!.data.accentColor || '#141414',
+      isDemo: entry!.data.isDemo,
+      keyMoments: entry!.data.keyMoments,
+      splitVerdict: entry!.data.splitVerdict,
+      tracklist: entry!.data.tracklist,
+    };
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Review',
-  name: `${entry.data.artist} — ${entry.data.title}`,
-  reviewBody: entry.data.excerpt,
-  datePublished: entry.data.releaseDate,
-  author: { '@type': 'Person', name: entry.data.author },
-  reviewRating: { '@type': 'Rating', ratingValue: entry.data.score, bestRating: 10 },
+  name: `${reviewData.artist} — ${reviewData.title}`,
+  reviewBody: reviewData.excerpt,
+  datePublished: reviewData.releaseDate,
+  author: { '@type': 'Person', name: reviewData.author },
+  reviewRating: { '@type': 'Rating', ratingValue: reviewData.score, bestRating: 10 },
 };
 ---
 
 <RagaLayout
-  title={`${entry.data.artist} — ${entry.data.title} | ${SITE_CONFIG.brandName}`}
-  description={entry.data.excerpt}
-  ogImage={entry.data.cover}
+  title={`${reviewData.artist} — ${reviewData.title} | ${SITE_CONFIG.brandName}`}
+  description={reviewData.excerpt}
+  ogImage={reviewData.cover}
   ogType="article"
   jsonLd={jsonLd}
 >
   <ReviewReader
     client:load
-    id={entry.id}
-    title={entry.data.title}
-    artist={entry.data.artist}
-    label={entry.data.label}
-    city={entry.data.city}
-    format={entry.data.format}
-    releaseDate={entry.data.releaseDate}
-    score={entry.data.score}
-    essential={entry.data.essential}
-    genre={entry.data.genre}
-    ragaMood={entry.data.ragaMood}
-    bpm={entry.data.bpm}
-    cover={entry.data.cover}
-    author={entry.data.author}
-    readTime={entry.data.readTime}
-    excerpt={entry.data.excerpt}
-    spotifyUrl={entry.data.spotifyUrl}
-    atmosphereBg={entry.data.accentColor || '#141414'}
-    isDemo={entry.data.isDemo}
-    keyMoments={entry.data.keyMoments}
-    splitVerdict={entry.data.splitVerdict}
-    tracklist={entry.data.tracklist}
+    id={reviewData.id}
+    title={reviewData.title}
+    artist={reviewData.artist}
+    label={reviewData.label}
+    city={reviewData.city}
+    format={reviewData.format}
+    releaseDate={reviewData.releaseDate}
+    score={reviewData.score}
+    essential={reviewData.essential}
+    genre={reviewData.genre}
+    ragaMood={reviewData.ragaMood}
+    bpm={reviewData.bpm}
+    cover={reviewData.cover}
+    author={reviewData.author}
+    readTime={reviewData.readTime}
+    excerpt={reviewData.excerpt}
+    spotifyUrl={reviewData.spotifyUrl}
+    atmosphereBg={reviewData.atmosphereBg}
+    isDemo={reviewData.isDemo}
+    keyMoments={(reviewData as any).keyMoments}
+    splitVerdict={(reviewData as any).splitVerdict}
+    tracklist={(reviewData as any).tracklist}
   >
-    <Content />
+    {workerReview ? <div set:html={reviewData.bodyHtml} /> : Content && <Content />}
   </ReviewReader>
 </RagaLayout>

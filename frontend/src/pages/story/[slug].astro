@@ -3,26 +3,16 @@ import RagaLayout from '../../layouts/RagaLayout.astro';
 import StoryArticleReader from '../../components/StoryArticleReader';
 import {
   fetchWorkerArticleBySlug,
-  fetchWorkerArticles,
   getAllEditorialItems,
   type UnifiedArticle,
 } from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
 
-export async function getStaticPaths() {
-  const workerArticles = await fetchWorkerArticles(100);
-  return workerArticles
-    .filter((wa) => wa.kind === 'story')
-    .map((wa) => ({
-      params: { slug: wa.slug },
-      props: { workerArticle: wa },
-    }));
+const { slug = '' } = Astro.params;
+const resolvedWorker = slug ? await fetchWorkerArticleBySlug(slug) : null;
+if (!resolvedWorker) {
+  return Astro.redirect('/404', 404);
 }
-
-const { workerArticle } = Astro.props;
-const slug = workerArticle?.slug || '';
-const detailedWorker = workerArticle ? await fetchWorkerArticleBySlug(slug) : null;
-const resolvedWorker = detailedWorker || workerArticle;
 
 const allItems = await getAllEditorialItems();
 const article: UnifiedArticle = resolvedWorker;

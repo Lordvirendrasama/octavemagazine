@@ -1,25 +1,75 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import RagaLayout from '../../layouts/RagaLayout.astro';
-import { getAllEditorialItems } from '../../lib/editorialData';
+import {
+  fetchWorkerArtistBySlug,
+  fetchWorkerArtists,
+  getAllEditorialItems,
+} from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
 
-export async function getStaticPaths() {
-  const artists = await getCollection('artists');
-  return artists.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+const { slug = '' } = Astro.params;
+const workerArtist = slug ? await fetchWorkerArtistBySlug(slug) : null;
+const collectionEntry = !workerArtist && slug ? await getEntry('artists', slug) : null;
+
+if (!workerArtist && !collectionEntry) {
+  return Astro.redirect('/404', 404);
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const [allItems, allArtists] = await Promise.all([getAllEditorialItems(), getCollection('artists')]);
+const rendered = collectionEntry ? await render(collectionEntry) : null;
+const Content = rendered?.Content;
+
+const entry = workerArtist
+  ? {
+      id: workerArtist.slug || slug,
+      data: {
+        name: workerArtist.name || workerArtist.artist_name || 'Artist',
+        bio: workerArtist.bio || workerArtist.summary || '',
+        portrait: workerArtist.portrait || workerArtist.heroImage || workerArtist.cover_image || '/images/issue-cover.jpg',
+        location: workerArtist.location || [workerArtist.city, workerArtist.country].filter(Boolean).join(', ') || 'Global',
+        genres: Array.isArray(workerArtist.genres)
+          ? workerArtist.genres
+          : workerArtist.genre
+            ? [String(workerArtist.genre)]
+            : ['Music'],
+        tier: workerArtist.tier || 'FEATURED',
+        atmosphereBg: workerArtist.atmosphereBg || '#141414',
+        isDemo: false,
+        discography: Array.isArray(workerArtist.discography) ? workerArtist.discography : [],
+        editorialHtml: workerArtist.editorialHtml || workerArtist.bioHtml || '',
+        links: {
+          spotify: workerArtist.spotify_url || workerArtist.spotifyUrl,
+          bandcamp: workerArtist.bandcamp_url || workerArtist.bandcampUrl,
+          appleMusic: workerArtist.apple_music_url || workerArtist.appleMusicUrl,
+        },
+        relatedArtists: Array.isArray(workerArtist.relatedArtists) ? workerArtist.relatedArtists : [],
+      },
+    }
+  : collectionEntry!;
+
+const [allItems, collectionArtists, workerArtists] = await Promise.all([
+  getAllEditorialItems(),
+  getCollection('artists'),
+  fetchWorkerArtists(),
+]);
 
 const linkedStories = allItems.filter(
   (i) => i.artistSlug === entry.id || i.artist?.toLowerCase() === entry.data.name.toLowerCase(),
 );
-const relatedArtists = allArtists.filter((a) => entry.data.relatedArtists.includes(a.id));
+const relatedArtists = [
+  ...collectionArtists.filter((a) => entry.data.relatedArtists.includes(a.id)),
+  ...workerArtists
+    .filter((wa: any) => wa.slug && wa.slug !== entry.id && entry.data.relatedArtists.includes(wa.slug))
+    .map((wa: any) => ({
+      id: wa.slug,
+      data: {
+        name: wa.name,
+        city: wa.city || 'Global',
+        genre: wa.genre || 'Music',
+        portrait: wa.portrait || wa.heroImage || '/images/issue-cover.jpg',
+      },
+    })),
+];
 ---
 
 <RagaLayout
@@ -106,7 +156,7 @@ const relatedArtists = allArtists.filter((a) => entry.data.relatedArtists.includ
         </div>
 
         <div class="editorial-essay mt-8 font-serif text-lg leading-relaxed">
-          <Content />
+          {workerArtist ? <div set:html={(entry.data as any).editorialHtml || entry.data.bio} /> : Content && <Content />}
         </div>
       </div>
 

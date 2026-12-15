@@ -12,10 +12,10 @@ export default function SpotifySection({
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch(`${SITE_CONFIG.backendUrl}/api/public/settings`)
+    fetch(`${SITE_CONFIG.backendUrl}/api/public/settings`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        const remote = d?.settings?.spotifyPlaylistUrl;
+        const remote = d?.liveSpotifyPlaylistUrl || d?.settings?.spotifyPlaylistUrl;
         if (remote) {
           setSavedUrl(remote);
           setUrlInput(remote);

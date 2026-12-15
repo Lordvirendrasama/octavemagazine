@@ -5,7 +5,34 @@ import SpotifySection from '../components/SpotifySection';
 import { fetchWorkerTop10 } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
-const issues: Top10Issue[] = await fetchWorkerTop10();
+const rawTop10 = await fetchWorkerTop10();
+const issues: Top10Issue[] =
+  rawTop10.length > 0 && !Array.isArray(rawTop10[0]?.tracks)
+    ? [
+        {
+          issueNumber: 1,
+          issueLabel: 'OCTAVE TOP 10',
+          dateLabel: 'LIVE CHART',
+          editorNote: 'Live reader-voted countdown from the OCTAVE editorial desk.',
+          tracks: rawTop10.map((entry: any, idx: number) => ({
+            id: entry.id,
+            rank: Number(entry.rank ?? idx + 1),
+            prevRank: entry.previous_rank ?? null,
+            title: String(entry.title || 'Untitled'),
+            artist: String(entry.artist || 'Unknown Artist'),
+            album: String(entry.album || ''),
+            raga: String(entry.genre || 'Global'),
+            genre: String(entry.genre || 'Music'),
+            bpm: Number(entry.bpm || 120),
+            cover: String(entry.cover_image || entry.cover || '/images/issue-cover.jpg'),
+            blurb: String(entry.blurb || ''),
+            readerVotes: Number(entry.votes ?? 0),
+            spotifyUrl: entry.spotify_url || entry.spotifyUrl,
+          })),
+          canonLists: [],
+        },
+      ]
+    : rawTop10;
 ---
 
 <RagaLayout title={`Global Top 10 — ${SITE_CONFIG.brandName}`}>

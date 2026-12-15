@@ -4,15 +4,34 @@ import RagaLayout from '../layouts/RagaLayout.astro';
 import EventRsvpCard, { type EventItem } from '../components/EventRsvpCard';
 import GlobalRadarMap from '../components/GlobalRadarMap';
 import { GPSBadge } from '../components/RagaPrimitives';
+import { fetchWorkerClubs } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
-const rawEvents = await getCollection('events');
-const events: EventItem[] = [...rawEvents]
-  .sort((a, b) => a.data.index.localeCompare(b.data.index))
-  .map((e) => ({
-    id: e.id,
-    ...e.data,
-  }));
+const { events: workerEvents } = await fetchWorkerClubs();
+const rawEvents = workerEvents.length === 0 ? await getCollection('events') : [];
+const events: EventItem[] =
+  workerEvents.length > 0
+    ? workerEvents.map((e: any, i: number) => ({
+        id: String(e.id || e.slug || `event-${i}`),
+        index: String(e.index || String(i + 1).padStart(2, '0')),
+        title: String(e.title || 'Listening Session'),
+        venue: String(e.venue || e.room || 'OCTAVE Room'),
+        city: String(e.city || 'Global'),
+        date: String(e.date || e.event_date || 'TBA'),
+        time: String(e.time || '20:00'),
+        lat: Number(e.lat || 51.5074),
+        lng: Number(e.lng || -0.1278),
+        rsvpCount: Number(e.rsvp_count ?? e.rsvpCount ?? 0),
+        description: String(e.description || ''),
+        image: String(e.image || e.cover_image || '/images/issue-cover.jpg'),
+        status: String(e.status || 'OPEN'),
+      }))
+    : [...rawEvents]
+        .sort((a, b) => a.data.index.localeCompare(b.data.index))
+        .map((e) => ({
+          id: e.id,
+          ...e.data,
+        }));
 ---
 
 <RagaLayout title={`Listening Rooms & Clubs — ${SITE_CONFIG.brandName}`}>

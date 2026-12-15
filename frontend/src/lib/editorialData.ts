@@ -121,20 +121,106 @@ export async function fetchWorkerArticleBySlug(slug: string): Promise<UnifiedArt
   }
 }
 
-export async function fetchWorkerSiteConfig(): Promise<{
+export interface PublicSettings {
+  brandName: string;
+  brandTagline: string;
   marqueeEnabled: boolean;
   marqueeItems: string[];
   issueNumber: number;
-  brandName: string;
-} | null> {
+  liveSpotifyPlaylistUrl?: string;
+  editorialCorridors?: string[];
+  aboutCopy?: string;
+  socialLinks?: {
+    instagram?: string;
+    youtube?: string;
+    spotify?: string;
+    bandcamp?: string;
+  };
+  directDesks?: {
+    editorial?: string;
+    pitches?: string;
+    press?: string;
+  };
+}
+
+export async function fetchWorkerSettings(): Promise<PublicSettings | null> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/settings`, {
+      cache: 'no-store',
+    });
+    if (res.ok) return await res.json();
+    const fallback = await fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, {
+      cache: 'no-store',
+    });
+    return fallback.ok ? await fallback.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+export const fetchWorkerSiteConfig = fetchWorkerSettings;
+
+export async function fetchWorkerArtists(tier?: string, q?: string) {
+  const params = new URLSearchParams();
+  if (tier) params.set('tier', tier);
+  if (q) params.set('q', q);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  return fetchWorkerList<any>(`/api/public/artists${qs}`, 'artists');
+}
+
+export async function fetchWorkerArtistBySlug(slug: string): Promise<any | null> {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/artists/${encodeURIComponent(slug)}`, {
       cache: 'no-store',
     });
     if (!res.ok) return null;
-    return await res.json();
+    const data = await res.json();
+    return data?.artist || data || null;
   } catch {
     return null;
+  }
+}
+
+export async function fetchWorkerPlaylists() {
+  return fetchWorkerList<any>('/api/public/playlists', 'playlists');
+}
+
+export async function fetchWorkerIssues() {
+  return fetchWorkerList<any>('/api/public/issues', 'issues');
+}
+
+export async function fetchWorkerTop10() {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/top-10`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (Array.isArray(data?.entries)) return data.entries;
+    if (Array.isArray(data?.issues)) return data.issues;
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchWorkerReviews() {
+  return fetchWorkerList<any>('/api/public/reviews', 'reviews');
+}
+
+export async function fetchWorkerVideos() {
+  return fetchWorkerList<any>('/api/public/videos', 'videos');
+}
+
+export async function fetchWorkerClubs(): Promise<{ rooms: any[]; events: any[] }> {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/clubs`, { cache: 'no-store' });
+    if (!res.ok) return { rooms: [], events: [] };
+    const data = await res.json();
+    return {
+      rooms: Array.isArray(data?.rooms) ? data.rooms : [],
+      events: Array.isArray(data?.events) ? data.events : [],
+    };
+  } catch {
+    return { rooms: [], events: [] };
   }
 }
 
@@ -155,22 +241,4 @@ async function fetchWorkerList<T = any>(endpoint: string, key: string): Promise<
   }
 }
 
-export async function fetchWorkerArtists() {
-  return fetchWorkerList<any>('/api/public/artists', 'artists');
-}
 
-export async function fetchWorkerPlaylists() {
-  return fetchWorkerList<any>('/api/public/playlists', 'playlists');
-}
-
-export async function fetchWorkerIssues() {
-  return fetchWorkerList<any>('/api/public/issues', 'issues');
-}
-
-export async function fetchWorkerTop10() {
-  return fetchWorkerList<any>('/api/public/top10', 'issues');
-}
-
-export async function fetchWorkerReviews() {
-  return fetchWorkerList<any>('/api/public/reviews', 'reviews');
-}

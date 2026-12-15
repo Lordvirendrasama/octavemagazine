@@ -28,8 +28,8 @@ export function KineticMarquee({
 
   useEffect(() => {
     let active = true;
-    fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
+    fetch(`${SITE_CONFIG.backendUrl}/api/public/settings`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null))))
       .then((data) => {
         if (!active || !data) return;
         if (typeof data.marqueeEnabled === 'boolean') {

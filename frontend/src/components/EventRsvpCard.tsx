@@ -35,8 +35,9 @@ export default function EventRsvpCard({ event }: { event: EventItem; lightCard?:
       saved[event.id] = next;
       localStorage.setItem('octave-rsvps', JSON.stringify(saved));
       if (next) {
-        fetch(`${SITE_CONFIG.backendUrl}/api/public/events/${encodeURIComponent(event.id)}/rsvp`, {
+        fetch(`${SITE_CONFIG.backendUrl}/api/public/clubs/events/${encodeURIComponent(event.id)}/rsvp`, {
           method: 'POST',
+          cache: 'no-store',
         }).catch(() => {});
       }
     } catch {}

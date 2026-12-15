@@ -3,10 +3,29 @@ import { getCollection } from 'astro:content';
 import RagaLayout from '../layouts/RagaLayout.astro';
 import VideoStageCarousel from '../components/VideoStageCarousel';
 import { mapSortedVideos } from '../lib/contentHelpers';
+import { fetchWorkerVideos } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
-const rawVideos = await getCollection('videos');
-const videos = mapSortedVideos(rawVideos);
+const workerVideos = await fetchWorkerVideos();
+const videos =
+  workerVideos.length > 0
+    ? workerVideos.map((v: any, idx: number) => ({
+        id: String(v.id || v.slug || `video-${idx}`),
+        title: String(v.title || 'Studio Film'),
+        category: String(v.category || 'FILM'),
+        durationLabel: String(v.duration || v.durationLabel || '04:00'),
+        years: Array.isArray(v.location_tags)
+          ? v.location_tags
+          : typeof v.location_tags === 'string'
+            ? v.location_tags.split(',').map((s: string) => s.trim()).filter(Boolean)
+            : [],
+        poster: String(v.thumbnail_url || v.poster || '/images/issue-cover.jpg'),
+        videoUrl: String(v.video_url || v.videoUrl || ''),
+        caption: String(v.description || v.caption || ''),
+        chapters: Array.isArray(v.chapters) ? v.chapters : [],
+        gear: Array.isArray(v.gear) ? v.gear : [],
+      }))
+    : mapSortedVideos(await getCollection('videos'));
 ---
 
 <RagaLayout title={`Studio Films — ${SITE_CONFIG.brandName}`}>

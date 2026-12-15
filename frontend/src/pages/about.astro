@@ -2,22 +2,28 @@
 import RagaLayout from '../layouts/RagaLayout.astro';
 import NewsletterSignup from '../components/NewsletterSignup';
 import OctaveLogo from '../components/OctaveLogo';
+import { fetchWorkerSettings } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
+
+const settings = await fetchWorkerSettings();
+const brandName = settings?.brandName || SITE_CONFIG.brandName;
+const tagline = settings?.brandTagline || SITE_CONFIG.positioning;
+const aboutCopy = settings?.aboutCopy;
 ---
 
 <RagaLayout
-  title={`About — ${SITE_CONFIG.brandName}`}
-  description="OCTAVE MAGAZINE editorial mission: MUSIC. CULTURE. PEOPLE."
+  title={`About — ${brandName}`}
+  description={`${brandName} editorial mission: ${tagline}`}
   darkHeader={true}
 >
   <section class="theme-band border-b theme-border px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
     <div class="mx-auto max-w-5xl">
       <OctaveLogo tone="auto" size="lg" showTagline={true} />
       <h1 class="font-display-octave mt-6 text-5xl leading-[0.88] sm:text-7xl lg:text-8xl">
-        MUSIC. CULTURE. PEOPLE.
+        {tagline}
       </h1>
       <p class="mt-6 font-editorial text-2xl leading-snug theme-secondary sm:text-3xl">
-        OCTAVE Magazine is an international music and visual culture publication dedicated to the craft behind recorded sound, contemporary visual style, and the human scenes shaping cities worldwide.
+        {aboutCopy || 'OCTAVE Magazine is an international music and visual culture publication dedicated to the craft behind recorded sound, contemporary visual style, and the human scenes shaping cities worldwide.'}
       </p>
     </div>
   </section>

@@ -93,7 +93,7 @@ export default function Top10Widget({
 
   const displayedTracks = compact ? tracksToShow.slice(0, 5) : tracksToShow;
 
-  const handleVote = (title: string) => {
+  const handleVote = (title: string, trackId?: string) => {
     if (votedIds[title]) return;
     const nextVotes = { ...votes, [title]: (votes[title] || 0) + 1 };
     const nextVoted = { ...votedIds, [title]: true };
@@ -101,8 +101,10 @@ export default function Top10Widget({
     setVotedIds(nextVoted);
     localStorage.setItem('raga-top10-votes', JSON.stringify(nextVotes));
     localStorage.setItem('raga-top10-voted', JSON.stringify(nextVoted));
-    fetch(`${SITE_CONFIG.backendUrl}/api/public/top10/vote`, {
+    const voteTarget = trackId || title;
+    fetch(`${SITE_CONFIG.backendUrl}/api/public/top-10/${encodeURIComponent(voteTarget)}/vote`, {
       method: 'POST',
+      cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title }),
     }).catch(() => {});

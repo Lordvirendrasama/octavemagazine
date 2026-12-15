@@ -48,10 +48,19 @@ export default function SubmitForm({ heading = 'EDITORIAL DESK & ENQUIRIES' }: {
     setPitches(next);
     localStorage.setItem('octave-pitches', JSON.stringify(next));
     try {
-      await fetch(`${SITE_CONFIG.backendUrl}/api/public/submissions`, {
+      await fetch(`${SITE_CONFIG.backendUrl}/api/public/contact`, {
         method: 'POST',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(entry),
+        body: JSON.stringify({
+          name: artist,
+          subject: title,
+          department: format,
+          city_country: city || 'Global / Remote',
+          category_genre: raga || 'Music / Culture',
+          media_url: link || `https://${SITE_CONFIG.domain}`,
+          message: notes,
+        }),
       });
     } catch {}
     setArtist('');
