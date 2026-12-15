@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { PullQuoteBlock, RelatedStoriesStrip } from './EditorialCards';
+import { getSpotifyEmbedUrl } from '../config/site';
 import type { UnifiedArticle } from '../lib/editorialData';
 
 interface Props {
@@ -121,46 +122,179 @@ export default function StoryArticleReader({
         </div>
       </header>
 
-      {/* Theme-Adaptive Longform Reading Canvas */}
-      <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="editorial-essay space-y-6 font-serif text-lg leading-[1.82] sm:text-[1.2rem]">
-          {children}
-        </div>
-
-        {article.pullQuote && <PullQuoteBlock quote={article.pullQuote} />}
-
-        {article.artistSlug && (
-          <div className="my-8 flex flex-wrap items-center justify-between gap-4 border theme-card-elevated p-5">
-            <div>
-              <div className="font-mono text-[10px] font-bold tracking-widest text-[#ef0035]">FEATURED ARTIST DOSSIER</div>
-              <div className="font-display-octave mt-1 text-2xl">EXPLORE ARTIST PROFILE</div>
+      {/* Theme-Adaptive Longform Reading Canvas + Sticky Essentials Sidebar */}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Main Editorial Column */}
+          <article className="min-w-0 lg:col-span-8">
+            <div className="editorial-essay font-serif text-lg leading-[1.82] sm:text-[1.18rem]">
+              {children}
             </div>
-            <a
-              href={`/artists/${article.artistSlug}`}
-              className="theme-btn-contrast min-h-[42px] inline-flex items-center px-5 font-mono text-xs font-bold tracking-wider transition"
-            >
-              VIEW PROFILE →
-            </a>
-          </div>
-        )}
 
-        {galleryImages.length > 0 && (
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {galleryImages.map((img, i) => (
-              <motion.div
-                key={img + i}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden border theme-border bg-black/10"
-              >
-                <img src={img} alt={`${article.title} plate ${i + 1}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-              </motion.div>
-            ))}
-          </div>
-        )}
-      </article>
+            {article.pullQuote && <PullQuoteBlock quote={article.pullQuote} />}
+
+            {article.artistSlug && (
+              <div className="my-8 flex flex-wrap items-center justify-between gap-4 border theme-card-elevated p-5">
+                <div>
+                  <div className="font-mono text-[10px] font-bold tracking-widest text-[#ef0035]">FEATURED ARTIST DOSSIER</div>
+                  <div className="font-display-octave mt-1 text-2xl">EXPLORE ARTIST PROFILE</div>
+                </div>
+                <a
+                  href={`/artists/${article.artistSlug}`}
+                  className="theme-btn-contrast min-h-[42px] inline-flex items-center px-5 font-mono text-xs font-bold tracking-wider transition"
+                >
+                  VIEW PROFILE →
+                </a>
+              </div>
+            )}
+
+            {galleryImages.length > 0 && (
+              <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {galleryImages.map((img, i) => (
+                  <motion.div
+                    key={img + i}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.55, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden border theme-border bg-black/10"
+                  >
+                    <img src={img} alt={`${article.title} plate ${i + 1}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </article>
+
+          {/* Sticky Essentials Sidebar */}
+          <aside className="min-w-0 lg:col-span-4">
+            <div className="space-y-6 lg:sticky lg:top-24">
+              {/* 01 // Dispatch Essentials */}
+              <div className="border theme-card p-5 sm:p-6">
+                <div className="flex items-center justify-between border-b theme-border pb-3">
+                  <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
+                    01 // DISPATCH ESSENTIALS
+                  </span>
+                  <span className="font-mono text-[10px] font-bold theme-muted">
+                    ISSUE 0{article.issueNumber || 2}
+                  </span>
+                </div>
+
+                <dl className="mt-4 divide-y divide-[var(--border-subtle)] font-mono text-xs">
+                  <div className="flex items-center justify-between gap-3 py-2.5">
+                    <dt className="text-[10px] tracking-wider theme-muted">CATEGORY</dt>
+                    <dd className="font-bold text-[#ef0035]">{article.category}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2.5">
+                    <dt className="text-[10px] tracking-wider theme-muted">AUTHOR</dt>
+                    <dd className="text-right font-bold">{article.author}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2.5">
+                    <dt className="text-[10px] tracking-wider theme-muted">PUBLISHED</dt>
+                    <dd className="text-right">{article.publishDate}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2.5">
+                    <dt className="text-[10px] tracking-wider theme-muted">READ TIME</dt>
+                    <dd className="text-right">{article.readTime}</dd>
+                  </div>
+                  {article.artist && (
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="text-[10px] tracking-wider theme-muted">ARTIST</dt>
+                      <dd className="text-right font-bold">{article.artist}</dd>
+                    </div>
+                  )}
+                  {article.genre && (
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="text-[10px] tracking-wider theme-muted">GENRE</dt>
+                      <dd className="text-right">{article.genre}</dd>
+                    </div>
+                  )}
+                  {article.city && (
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="text-[10px] tracking-wider theme-muted">SCENE / CITY</dt>
+                      <dd className="text-right">{article.city}</dd>
+                    </div>
+                  )}
+                  {article.label && (
+                    <div className="flex items-center justify-between gap-3 py-2.5">
+                      <dt className="text-[10px] tracking-wider theme-muted">LABEL</dt>
+                      <dd className="text-right">{article.label}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <div className="mt-5 flex flex-col gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={shareArticle}
+                    className="min-h-[42px] w-full cursor-pointer border theme-border-strong theme-btn-outline px-4 font-mono text-[11px] font-bold tracking-[0.16em] transition hover:border-[#ef0035] hover:bg-[#ef0035] hover:text-white"
+                  >
+                    {copied ? 'ARTICLE LINK COPIED ✓' : 'SHARE THIS DISPATCH ↗'}
+                  </button>
+                  <a
+                    href="/discover"
+                    className="min-h-[40px] w-full inline-flex items-center justify-center border theme-border px-4 font-mono text-[10px] font-bold tracking-[0.16em] theme-secondary transition hover:border-[var(--border-strong)]"
+                  >
+                    BROWSE ALL DISPATCHES →
+                  </a>
+                </div>
+              </div>
+
+              {/* 02 // Audio / Spotify Embed */}
+              {article.spotifyUrl && getSpotifyEmbedUrl(article.spotifyUrl) && (
+                <div className="border theme-card p-5">
+                  <div className="mb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
+                    02 // LISTEN ON SPOTIFY
+                  </div>
+                  <iframe
+                    src={getSpotifyEmbedUrl(article.spotifyUrl)!}
+                    width="100%"
+                    height="152"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    className="border-0"
+                    title={`${article.title} Spotify player`}
+                  />
+                </div>
+              )}
+
+              {/* 03 // Up Next in Sidebar */}
+              {related.length > 0 && (
+                <div className="border theme-card p-5">
+                  <div className="border-b theme-border pb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
+                    UP NEXT // {article.category}
+                  </div>
+                  <div className="mt-3 divide-y divide-[var(--border-subtle)]">
+                    {related.map((rel) => (
+                      <a
+                        key={rel.slug}
+                        href={rel.href}
+                        className="group flex items-start gap-3 py-3 transition"
+                      >
+                        <img
+                          src={rel.heroImage}
+                          alt={rel.title}
+                          className="h-14 w-16 shrink-0 object-cover border theme-border"
+                          loading="lazy"
+                        />
+                        <div className="min-w-0">
+                          <div className="font-mono text-[9px] font-bold tracking-widest text-[#ef0035]">
+                            {rel.category}
+                          </div>
+                          <div className="font-display-octave mt-0.5 line-clamp-2 text-base leading-tight group-hover:text-[#ef0035]">
+                            {rel.title}
+                          </div>
+                          <div className="mt-1 font-mono text-[10px] theme-muted">{rel.readTime}</div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </aside>
+        </div>
+      </div>
 
       <RelatedStoriesStrip items={related} />
     </div>

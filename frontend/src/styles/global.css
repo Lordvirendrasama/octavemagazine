@@ -398,3 +398,60 @@ select option {
   font-weight: 900;
   color: #ef0035;
 }
+
+/* Modern Editorial Essay Typography & Embedded Media */
+.editorial-essay p {
+  margin-bottom: 1.5rem;
+}
+.editorial-essay h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.05;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.editorial-essay h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-top: 1.85rem;
+  margin-bottom: 0.75rem;
+}
+.editorial-essay blockquote {
+  margin: 2rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 3px solid #ef0035;
+  font-style: italic;
+  color: var(--fg-primary);
+}
+.editorial-essay ul,
+.editorial-essay ol {
+  margin: 1.25rem 0;
+  padding-left: 1.5rem;
+}
+.editorial-essay ul {
+  list-style-type: disc;
+}
+.editorial-essay ol {
+  list-style-type: decimal;
+}
+.editorial-essay li {
+  margin-bottom: 0.5rem;
+}
+.editorial-essay img {
+  width: 100%;
+  height: auto;
+  margin: 2rem 0;
+  border: 1px solid var(--border-subtle);
+}
+.editorial-essay iframe {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.75rem 0;
+  border: 1px solid var(--border-subtle);
+}
