@@ -13,17 +13,7 @@ import { SITE_CONFIG } from '../config/site';
  * Always glides smoothly in one direction with zero scroll-direction reversals.
  */
 export function KineticMarquee({
-  phrases = [
-    'OCTAVE MAGAZINE',
-    'MUSIC. CULTURE. PEOPLE.',
-    'LONDON',
-    'TOKYO',
-    'BERLIN',
-    'LAGOS',
-    'SÃO PAULO',
-    'NEW YORK',
-    'QUARTER-INCH & CLUB DISPATCHES',
-  ],
+  phrases = [],
   theme = 'auto',
 }: {
   phrases?: string[];
@@ -69,7 +59,7 @@ export function KineticMarquee({
     };
   }, [livePhrases, enabled]);
 
-  if (!enabled) return null;
+  if (!enabled || livePhrases.length === 0) return null;
 
   useAnimationFrame((_, delta) => {
     if (shouldReduceMotion || !halfWidth) return;
