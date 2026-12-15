@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { isInCrate, toggleCrateItem } from '../lib/crateStore';
 import { SITE_CONFIG } from '../config/site';
 
 export interface Top10Track {
@@ -59,7 +58,6 @@ export default function Top10Widget({
   const [mode, setMode] = useState<'editorial' | 'community' | 'canon'>('editorial');
   const [votes, setVotes] = useState<Record<string, number>>({});
   const [votedIds, setVotedIds] = useState<Record<string, boolean>>({});
-  const [crated, setCrated] = useState<Record<string, boolean>>({});
   const [posterTitle, setPosterTitle] = useState('OCTAVE TOP 10');
 
   const issue = sorted[issueIdx] || sorted[0];
@@ -69,17 +67,6 @@ export default function Top10Widget({
       setVotes(JSON.parse(localStorage.getItem('raga-top10-votes') || '{}'));
       setVotedIds(JSON.parse(localStorage.getItem('raga-top10-voted') || '{}'));
     } catch {}
-    const syncCrate = () => {
-      const next: Record<string, boolean> = {};
-      issue?.tracks.forEach((t) => {
-        const key = `track-${t.title}`;
-        next[key] = isInCrate(key);
-      });
-      setCrated(next);
-    };
-    syncCrate();
-    window.addEventListener('raga-crate-updated', syncCrate);
-    return () => window.removeEventListener('raga-crate-updated', syncCrate);
   }, [issueIdx]);
 
   if (!issue) return null;
@@ -281,27 +268,6 @@ export default function Top10Widget({
                     }`}
                   >
                     ▲ {totalVotes}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      toggleCrateItem({
-                        id: crateKey,
-                        type: 'track',
-                        title: t.title,
-                        subtitle: `${t.artist} · ${t.raga}`,
-                        cover: t.cover,
-                        href: '/top-10',
-                        spotifyUrl: t.spotifyUrl,
-                      })
-                    }
-                    className={`min-h-[36px] shrink-0 whitespace-nowrap cursor-pointer rounded-full px-3.5 py-1 font-mono text-[10px] font-bold transition ${
-                      crated[crateKey]
-                        ? 'theme-btn-contrast'
-                        : 'border theme-card hover:border-[var(--border-strong)]'
-                    }`}
-                  >
-                    {crated[crateKey] ? 'SAVED ✓' : '+ CRATE'}
                   </button>
                 </div>
               </div>

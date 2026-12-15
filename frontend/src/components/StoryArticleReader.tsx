@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
-import { isInCrate, toggleCrateItem } from '../lib/crateStore';
 import { PullQuoteBlock, RelatedStoriesStrip } from './EditorialCards';
 import type { UnifiedArticle } from '../lib/editorialData';
 
@@ -17,7 +16,6 @@ export default function StoryArticleReader({
   galleryImages = [],
   children,
 }: Props) {
-  const [inCrate, setInCrate] = useState(false);
   const [copied, setCopied] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -29,10 +27,6 @@ export default function StoryArticleReader({
   });
   const bgY = useTransform(headerProgress, [0, 1], ['0px', '42px']);
   const photoY = useTransform(headerProgress, [0, 1], ['0px', '-20px']);
-
-  useEffect(() => {
-    setInCrate(isInCrate(`story-${article.slug}`));
-  }, [article.slug]);
 
   const shareArticle = async () => {
     const url = window.location.href;
@@ -93,26 +87,6 @@ export default function StoryArticleReader({
                 className="min-h-[34px] cursor-pointer border border-white/30 px-3 font-bold tracking-wider text-white hover:border-[#ef0035] hover:bg-[#ef0035]"
               >
                 {copied ? 'LINK COPIED ✓' : 'SHARE ↗'}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setInCrate(
-                    toggleCrateItem({
-                      id: `story-${article.slug}`,
-                      type: 'review',
-                      title: article.title,
-                      subtitle: `${article.category} · ${article.author}`,
-                      cover: article.heroImage,
-                      href: article.href,
-                    }),
-                  )
-                }
-                className={`min-h-[34px] cursor-pointer px-3 font-bold tracking-wider transition ${
-                  inCrate ? 'bg-[#ef0035] text-white' : 'bg-white text-black hover:bg-[#ef0035] hover:text-white'
-                }`}
-              >
-                {inCrate ? 'SAVED ✓' : '+ CRATE'}
               </button>
             </div>
           </div>

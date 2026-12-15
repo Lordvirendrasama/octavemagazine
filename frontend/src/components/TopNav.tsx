@@ -297,14 +297,6 @@ export default function TopNav({
             >
               DISCOVER
             </a>
-            <a
-              href="/crate"
-              className={`hidden font-mono text-[11px] font-bold tracking-wider transition hover:text-[#ef0035] xl:inline-block ${
-                currentPath.startsWith('/crate') ? 'text-[#ef0035]' : ''
-              }`}
-            >
-              CRATE{crateCount > 0 ? ` [${crateCount}]` : ''}
-            </a>
 
             {/* Instant Light / Dark Mode Switcher (Always high contrast idle & hover) */}
             <button
@@ -541,7 +533,6 @@ export default function TopNav({
                     <div className="mt-5 flex flex-wrap gap-2.5">
                       {[
                         { label: 'DISCOVER HUB', href: '/discover' },
-                        { label: `SAVED CRATE (${crateCount})`, href: '/crate' },
                         { label: 'TOP 10 CHARTS', href: '/top-10' },
                         { label: 'STUDIO FILMS', href: '/videos' },
                         { label: 'CONTACT & PITCH', href: '/contact' },

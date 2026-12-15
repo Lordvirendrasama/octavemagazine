@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { SITE_CONFIG } from '../config/site';
-import { toggleCrateItem } from '../lib/crateStore';
 
 export interface EventItem {
   id: string;
@@ -41,16 +40,6 @@ export default function EventRsvpCard({ event }: { event: EventItem; lightCard?:
         }).catch(() => {});
       }
     } catch {}
-    if (next) {
-      toggleCrateItem({
-        id: `event-${event.id}`,
-        type: 'event',
-        title: event.title,
-        subtitle: `${event.dateLabel} · ${event.city}`,
-        cover: event.poster,
-        href: '/clubs',
-      });
-    }
   };
 
   return (

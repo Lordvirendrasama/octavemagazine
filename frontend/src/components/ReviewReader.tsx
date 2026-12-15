@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
-import { isInCrate, toggleCrateItem } from '../lib/crateStore';
 import { ScoreDial } from './OctavePrimitives';
 import { PullQuoteBlock } from './EditorialCards';
 
@@ -74,7 +73,6 @@ export default function ReviewReader({
   children,
 }: Props) {
   const [deepRead, setDeepRead] = useState(false);
-  const [inCrate, setInCrate] = useState(false);
   const [copied, setCopied] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
 
@@ -86,10 +84,6 @@ export default function ReviewReader({
   });
   const bgY = useTransform(heroScroll, [0, 1], ['0px', '38px']);
   const coverY = useTransform(heroScroll, [0, 1], ['0px', '-18px']);
-
-  useEffect(() => {
-    setInCrate(isInCrate(`review-${id}`));
-  }, [id]);
 
   const share = async () => {
     const url = window.location.href;
@@ -147,27 +141,6 @@ export default function ReviewReader({
               className="min-h-[36px] cursor-pointer border theme-card px-3 py-1.5 font-mono text-[10px] font-bold hover:border-[var(--border-strong)]"
             >
               {copied ? 'COPIED ✓' : 'SHARE ↗'}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setInCrate(
-                  toggleCrateItem({
-                    id: `review-${id}`,
-                    type: 'review',
-                    title: `${artist} — ${title}`,
-                    subtitle: `${score.toFixed(1)}/10 · ${ragaMood}`,
-                    cover,
-                    href: `/reviews/${id}`,
-                    spotifyUrl,
-                  }),
-                )
-              }
-              className={`min-h-[36px] cursor-pointer border px-3.5 py-1.5 font-mono text-[10px] font-bold transition ${
-                inCrate ? 'border-[#ef0035] bg-[#ef0035] text-white' : 'theme-card hover:border-[var(--border-strong)]'
-              }`}
-            >
-              {inCrate ? 'IN CRATE ✓' : '+ CRATE'}
             </button>
             <button
               type="button"
