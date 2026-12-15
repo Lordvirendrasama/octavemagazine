@@ -59,7 +59,7 @@ export function KineticMarquee({
     };
   }, [livePhrases, enabled]);
 
-  if (!enabled || livePhrases.length === 0) return null;
+  if (!enabled) return null;
 
   useAnimationFrame((_, delta) => {
     if (shouldReduceMotion || !halfWidth) return;
