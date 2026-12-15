@@ -6,3 +6,6 @@ frontend/.astro/
 .env
 *.log
 .DS_Store
+
+.vercel/
+frontend/.vercel/

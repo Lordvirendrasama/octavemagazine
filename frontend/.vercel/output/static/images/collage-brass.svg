@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" preserveAspectRatio="xMidYMid slice">
-  <rect width="720" height="960" fill="#f7f3eb"/>
-  <rect x="90" y="140" width="540" height="360" rx="22" fill="#0b1538"/>
-  <circle cx="360" cy="320" r="95" fill="#046a38"/>
-  <polygon points="340,280 408,320 340,360" fill="#f7f3eb"/>
-  <rect x="90" y="560" width="540" height="240" rx="18" fill="#ff671f"/>
-  <text x="130" y="675" font-family="Impact, sans-serif" font-size="76" fill="#f7f3eb">SOUND ROOM 04</text>
-  <text x="130" y="735" font-family="monospace" font-weight="700" font-size="22" fill="#0b1538">RAGAMAGAZINE.COM // ARCHIVE</text>
-</svg>
