@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
-import RagaLayout from '../../layouts/RagaLayout.astro';
+import OctaveLayout from '../../layouts/OctaveLayout.astro';
 import ReviewReader from '../../components/ReviewReader';
 import { fetchWorkerArticleBySlug } from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
@@ -75,7 +75,7 @@ const jsonLd = {
 };
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`${reviewData.artist} — ${reviewData.title} | ${SITE_CONFIG.brandName}`}
   description={reviewData.excerpt}
   ogImage={reviewData.cover}
@@ -109,4 +109,4 @@ const jsonLd = {
   >
     {workerReview ? <div set:html={reviewData.bodyHtml} /> : Content && <Content />}
   </ReviewReader>
-</RagaLayout>
+</OctaveLayout>

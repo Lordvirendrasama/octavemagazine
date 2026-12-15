@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import TopNav, { type SearchItem } from '../components/TopNav';
-import RagaFooter from '../components/RagaFooter.astro';
+import OctaveFooter from '../components/OctaveFooter.astro';
 import { getAllEditorialItems, fetchWorkerArtists } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 import '../styles/global.css';
@@ -126,7 +126,7 @@ const orgSchema = jsonLd || {
     <main class="pb-20 sm:pb-0" data-header-tone={darkHeader ? 'dark' : 'light'}>
       <slot />
     </main>
-    <RagaFooter />
+    <OctaveFooter />
 
     <script is:inline>
       (() => {

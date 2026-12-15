@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import VideoStageCarousel from '../components/VideoStageCarousel';
 import { mapSortedVideos } from '../lib/contentHelpers';
 import { fetchWorkerVideos } from '../lib/editorialData';
@@ -28,7 +28,7 @@ const videos =
     : mapSortedVideos(await getCollection('videos'));
 ---
 
-<RagaLayout title={`Studio Films — ${SITE_CONFIG.brandName}`}>
+<OctaveLayout title={`Studio Films — ${SITE_CONFIG.brandName}`}>
   <VideoStageCarousel client:load videos={videos} />
 
   <section class="theme-page px-4 py-12 sm:px-6 lg:px-8">
@@ -75,4 +75,4 @@ const videos =
       </div>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

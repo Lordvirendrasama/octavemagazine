@@ -1,12 +1,12 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import HeroCoverShowcase from '../components/HeroCoverShowcase';
 import PlaylistShowcase, { type PlaylistItem } from '../components/PlaylistShowcase';
 import SpotifySection from '../components/SpotifySection';
 import Top10Widget, { type Top10Issue } from '../components/Top10Widget';
 import NewsletterSignup from '../components/NewsletterSignup';
 import { KineticMarquee, ChapterIndexRail } from '../components/MotionPrimitives';
-import { ScoreDial } from '../components/RagaPrimitives';
+import { ScoreDial } from '../components/OctavePrimitives';
 import {
   getAllEditorialItems,
   fetchWorkerArtists,
@@ -52,7 +52,7 @@ const playlists: PlaylistItem[] = rawPlaylists;
 const top10Issues: Top10Issue[] = rawTop10;
 ---
 
-<RagaLayout darkHeader={true} editorialItems={editorialItems} artists={artists}>
+<OctaveLayout darkHeader={true} editorialItems={editorialItems} artists={artists}>
   <!-- ===================================================================== -->
   <!-- 1. IMMERSIVE DIGITAL COVER HERO (Adaptive Black + Natural Color)      -->
   <!-- ===================================================================== -->
@@ -467,4 +467,4 @@ const top10Issues: Top10Issue[] = rawTop10;
       </div>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

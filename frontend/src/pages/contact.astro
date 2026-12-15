@@ -1,10 +1,10 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import SubmitForm from '../components/SubmitForm';
 import { SITE_CONFIG } from '../config/site';
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Contact & Submissions — ${SITE_CONFIG.brandName}`}
   description="Reach OCTAVE Magazine for general enquiries, editorial submissions, artist & PR pitches, and collaborations."
 >
@@ -23,4 +23,4 @@ import { SITE_CONFIG } from '../config/site';
       <SubmitForm client:load heading="CONTACT & SUBMISSIONS" />
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import GenerativeFilmCanvas from './GenerativeFilmCanvas';
-import { CornerReticles, CrosshairCorners } from './RagaPrimitives';
+import { CornerReticles, CrosshairCorners } from './OctavePrimitives';
 
 export interface VideoEntry {
   id: string;

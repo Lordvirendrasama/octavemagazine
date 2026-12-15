@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import PlaylistShowcase, { type PlaylistItem } from '../components/PlaylistShowcase';
 import SpotifySection from '../components/SpotifySection';
 import { fetchWorkerPlaylists } from '../lib/editorialData';
@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '../config/site';
 const playlists: PlaylistItem[] = await fetchWorkerPlaylists();
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`OCTAVE Selects & Playlists — ${SITE_CONFIG.brandName}`}
   description="Curated editorial playlists, genre collections, and live Spotify rotation from OCTAVE Magazine."
   darkHeader={true}
@@ -34,4 +34,4 @@ const playlists: PlaylistItem[] = await fetchWorkerPlaylists();
       <SpotifySection client:load compact={false} />
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

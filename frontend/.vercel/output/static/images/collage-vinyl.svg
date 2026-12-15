@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" preserveAspectRatio="xMidYMid slice">
+  <rect width="720" height="960" fill="#0b1538"/>
+  <rect x="64" y="80" width="592" height="800" rx="24" fill="#f7f3eb"/>
+  <circle cx="360" cy="390" r="195" fill="#0b1538"/>
+  <circle cx="360" cy="390" r="135" fill="none" stroke="#f7f3eb" stroke-width="2" opacity="0.35"/>
+  <circle cx="360" cy="390" r="68" fill="#ff671f"/>
+  <circle cx="360" cy="390" r="18" fill="#f7f3eb"/>
+  <text x="96" y="715" font-family="Impact, sans-serif" font-size="68" fill="#0b1538">INDEPENDENT</text>
+  <text x="96" y="785" font-family="Impact, sans-serif" font-size="68" fill="#046a38">CRATE DIGS</text>
+</svg>

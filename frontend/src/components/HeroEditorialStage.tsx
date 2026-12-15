@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ScoreDial } from './RagaPrimitives';
+import { ScoreDial } from './OctavePrimitives';
 
 export interface HeroFeatureItem {
   id: string;

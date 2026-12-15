@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import { getAllEditorialItems } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
@@ -7,7 +7,7 @@ const items = await getAllEditorialItems();
 const interviews = items.filter((i) => i.category === 'INTERVIEW');
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Interviews — Conversations With Musicians | ${SITE_CONFIG.brandName}`}
   description="Longform studio conversations and full-color portraits featuring international musicians and engineers."
   darkHeader={true}
@@ -55,4 +55,4 @@ const interviews = items.filter((i) => i.category === 'INTERVIEW');
       ))}
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

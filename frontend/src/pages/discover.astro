@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import DiscoverExplorer from '../components/DiscoverExplorer';
 import { getAllEditorialItems } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '../config/site';
 const items = await getAllEditorialItems();
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Discover — ${SITE_CONFIG.brandName}`}
   description="Explore global artists, music criticism, culture features, and emerging scenes curated by OCTAVE."
   darkHeader={true}
@@ -27,4 +27,4 @@ const items = await getAllEditorialItems();
       <DiscoverExplorer client:load items={items} />
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

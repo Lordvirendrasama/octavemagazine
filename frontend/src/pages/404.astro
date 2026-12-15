@@ -1,9 +1,9 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 ---
 
-<RagaLayout title={`404 — ${SITE_CONFIG.brandName}`} darkHeader={true}>
+<OctaveLayout title={`404 — ${SITE_CONFIG.brandName}`} darkHeader={true}>
   <section class="theme-band flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
     <div class="font-mono text-xs font-bold tracking-[0.24em] text-[#ef0035]">404 // SIGNAL LOST</div>
     <h1 class="font-display-octave mt-3 text-6xl sm:text-8xl">PAGE NOT FOUND</h1>
@@ -19,4 +19,4 @@ import { SITE_CONFIG } from '../config/site';
       </a>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

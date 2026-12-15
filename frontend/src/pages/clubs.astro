@@ -1,9 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import EventRsvpCard, { type EventItem } from '../components/EventRsvpCard';
 import GlobalRadarMap from '../components/GlobalRadarMap';
-import { GPSBadge } from '../components/RagaPrimitives';
+import { GPSBadge } from '../components/OctavePrimitives';
 import { fetchWorkerClubs } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
@@ -34,7 +34,7 @@ const events: EventItem[] =
         }));
 ---
 
-<RagaLayout title={`Listening Rooms & Clubs — ${SITE_CONFIG.brandName}`}>
+<OctaveLayout title={`Listening Rooms & Clubs — ${SITE_CONFIG.brandName}`}>
   <section class="theme-page border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
     <div class="mx-auto max-w-7xl">
       <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">SOUND ROOMS // LIVE GATHERINGS</div>
@@ -71,4 +71,4 @@ const events: EventItem[] =
       </div>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

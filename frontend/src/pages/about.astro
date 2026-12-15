@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import NewsletterSignup from '../components/NewsletterSignup';
 import OctaveLogo from '../components/OctaveLogo';
 import { fetchWorkerSettings } from '../lib/editorialData';
@@ -11,7 +11,7 @@ const tagline = settings?.brandTagline || SITE_CONFIG.positioning;
 const aboutCopy = settings?.aboutCopy;
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`About — ${brandName}`}
   description={`${brandName} editorial mission: ${tagline}`}
   darkHeader={true}
@@ -62,4 +62,4 @@ const aboutCopy = settings?.aboutCopy;
       </div>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

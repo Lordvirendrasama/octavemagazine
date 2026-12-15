@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import { ScoreDial } from './RagaPrimitives';
+import { ScoreDial } from './OctavePrimitives';
 
 export interface ReviewCardData {
   id: string;

@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import { getAllEditorialItems } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
@@ -8,7 +8,7 @@ const cultureStories = items.filter((i) => i.category === 'CULTURE' || i.categor
 const disciplines = ['FASHION', 'ART', 'PHOTOGRAPHY', 'FILM', 'DESIGN', 'YOUTH CULTURE', 'MOVEMENTS'];
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Culture — Fashion, Film, Art & Design | ${SITE_CONFIG.brandName}`}
   description="Where music meets fashion, visual art, photography, film, design, and youth movements worldwide."
 >
@@ -59,4 +59,4 @@ const disciplines = ['FASHION', 'ART', 'PHOTOGRAPHY', 'FILM', 'DESIGN', 'YOUTH C
       ))}
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

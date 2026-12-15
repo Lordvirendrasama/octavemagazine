@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import ReviewsDirectory, { type ReviewCardData } from '../components/ReviewsDirectory';
 import PlaylistShowcase, { type PlaylistItem } from '../components/PlaylistShowcase';
 import { getAllEditorialItems, fetchWorkerReviews, fetchWorkerPlaylists } from '../lib/editorialData';
@@ -14,7 +14,7 @@ const [allItems, reviews, playlists]: [any[], ReviewCardData[], PlaylistItem[]] 
 const musicNews = allItems.filter((i) => i.category === 'NEWS' || i.category === 'FEATURE' || i.category === 'INTERVIEW').slice(0, 4);
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Music — Releases, News & Recommendations | ${SITE_CONFIG.brandName}`}
   description="New music releases, critical album reviews, genre coverage, and editorial recommendations."
 >
@@ -66,4 +66,4 @@ const musicNews = allItems.filter((i) => i.category === 'NEWS' || i.category ===
       <PlaylistShowcase client:load playlists={playlists} compact={true} />
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

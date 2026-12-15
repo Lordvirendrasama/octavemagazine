@@ -1,0 +1,1 @@
+import{xt as e}from"./proxy.pTsQV7tu.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};

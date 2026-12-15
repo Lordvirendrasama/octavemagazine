@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { isInCrate, toggleCrateItem } from '../lib/crateStore';
-import { ScoreDial } from './RagaPrimitives';
+import { ScoreDial } from './OctavePrimitives';
 import { PullQuoteBlock } from './EditorialCards';
 
 interface KeyMoment {

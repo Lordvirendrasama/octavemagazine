@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import Top10Widget, { type Top10Issue } from '../components/Top10Widget';
 import SpotifySection from '../components/SpotifySection';
 import { fetchWorkerTop10 } from '../lib/editorialData';
@@ -35,7 +35,7 @@ const issues: Top10Issue[] =
     : rawTop10;
 ---
 
-<RagaLayout title={`Global Top 10 — ${SITE_CONFIG.brandName}`}>
+<OctaveLayout title={`Global Top 10 — ${SITE_CONFIG.brandName}`}>
   <section class="theme-band border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
     <div class="mx-auto max-w-7xl">
       <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">WEEKLY GLOBAL COUNTDOWN</div>
@@ -56,4 +56,4 @@ const issues: Top10Issue[] =
       </div>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

@@ -1,11 +1,11 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const apiUrl = SITE_CONFIG.backendUrl;
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Artist Signup | ${SITE_CONFIG.brandName}`}
   description="Submit your artist profile, music links, and editorial pitch to OCTAVE Magazine."
 >
@@ -211,4 +211,4 @@ const apiUrl = SITE_CONFIG.backendUrl;
       }
     });
   </script>
-</RagaLayout>
+</OctaveLayout>

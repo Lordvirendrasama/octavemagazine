@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import { fetchWorkerIssues } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
 
@@ -7,7 +7,7 @@ const rawIssues = await fetchWorkerIssues();
 const sortedIssues = rawIssues.map((iss: any) => ({ data: iss }));
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`The Issue Archive — ${SITE_CONFIG.brandName}`}
   description="Browse current and previous digital editions of OCTAVE Magazine featuring cover artwork and stories."
   darkHeader={true}
@@ -67,4 +67,4 @@ const sortedIssues = rawIssues.map((iss: any) => ({ data: iss }));
       ))}
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

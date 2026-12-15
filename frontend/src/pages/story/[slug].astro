@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../../layouts/RagaLayout.astro';
+import OctaveLayout from '../../layouts/OctaveLayout.astro';
 import StoryArticleReader from '../../components/StoryArticleReader';
 import {
   fetchWorkerArticleBySlug,
@@ -37,7 +37,7 @@ const jsonLd = {
 };
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`${article.title} | ${SITE_CONFIG.brandName}`}
   description={article.subheading}
   ogImage={article.heroImage}
@@ -53,4 +53,4 @@ const jsonLd = {
   >
     <div set:html={resolvedWorker?.bodyHtml || `<p>${article.subheading}</p>`} />
   </StoryArticleReader>
-</RagaLayout>
+</OctaveLayout>

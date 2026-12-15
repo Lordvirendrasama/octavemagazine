@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../layouts/RagaLayout.astro';
+import OctaveLayout from '../layouts/OctaveLayout.astro';
 import ArtistsExplorer, { type ArtistDirectoryEntry } from '../components/ArtistsExplorer';
 import { fetchWorkerArtists } from '../lib/editorialData';
 import { SITE_CONFIG } from '../config/site';
@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '../config/site';
 const artists: ArtistDirectoryEntry[] = await fetchWorkerArtists();
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Artists Directory — ${SITE_CONFIG.brandName}`}
   description="Discover featured, emerging, and established musicians worldwide on OCTAVE Magazine."
 >
@@ -26,4 +26,4 @@ const artists: ArtistDirectoryEntry[] = await fetchWorkerArtists();
       <ArtistsExplorer client:load artists={artists} />
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

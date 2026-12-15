@@ -1,5 +1,5 @@
 ---
-import RagaLayout from '../../layouts/RagaLayout.astro';
+import OctaveLayout from '../../layouts/OctaveLayout.astro';
 import ReviewsDirectory, { type ReviewCardData } from '../../components/ReviewsDirectory';
 import { fetchWorkerReviews } from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '../../config/site';
 const reviews: ReviewCardData[] = await fetchWorkerReviews();
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`Reviews — Albums, EPs, Singles & Live | ${SITE_CONFIG.brandName}`}
   description="Album reviews, EP critiques, singles, and live performance dispatches rated on OCTAVE."
 >
@@ -26,4 +26,4 @@ const reviews: ReviewCardData[] = await fetchWorkerReviews();
       <ReviewsDirectory client:load reviews={reviews} />
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>

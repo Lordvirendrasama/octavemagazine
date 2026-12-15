@@ -1,6 +1,6 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import RagaLayout from '../../layouts/RagaLayout.astro';
+import OctaveLayout from '../../layouts/OctaveLayout.astro';
 import {
   fetchWorkerArtistBySlug,
   fetchWorkerArtists,
@@ -72,7 +72,7 @@ const relatedArtists = [
 ];
 ---
 
-<RagaLayout
+<OctaveLayout
   title={`${entry.data.name} — Artist Profile | ${SITE_CONFIG.brandName}`}
   description={entry.data.bio}
   ogImage={entry.data.portrait}
@@ -193,4 +193,4 @@ const relatedArtists = [
       </div>
     </div>
   </section>
-</RagaLayout>
+</OctaveLayout>
