@@ -450,8 +450,19 @@ select option {
   border: 1px solid var(--border-subtle);
 }
 .editorial-essay iframe {
+  display: block;
   width: 100%;
   max-width: 100%;
   margin: 1.75rem 0;
+  border: 0;
+}
+.editorial-essay iframe[src*="open.spotify.com"] {
+  border-radius: 12px;
+  min-height: 152px;
+}
+.editorial-essay iframe[src*="youtube.com"],
+.editorial-essay iframe[src*="youtu.be"] {
+  aspect-ratio: 16 / 9;
+  height: auto;
   border: 1px solid var(--border-subtle);
 }

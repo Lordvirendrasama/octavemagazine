@@ -17,13 +17,14 @@ if (!resolvedWorker) {
 const allItems = await getAllEditorialItems();
 const article: UnifiedArticle = resolvedWorker;
 
-const related = allItems
-  .filter(
-    (i) =>
-      i.slug !== article.slug &&
-      (article.relatedSlugs.includes(i.slug) || i.category === article.category),
-  )
-  .slice(0, 3);
+const otherItems = allItems.filter((i) => i.slug !== article.slug);
+const sameCategoryOrRelated = otherItems.filter(
+  (i) => article.relatedSlugs.includes(i.slug) || i.category === article.category,
+);
+const related = [
+  ...sameCategoryOrRelated,
+  ...otherItems.filter((i) => !sameCategoryOrRelated.some((s) => s.slug === i.slug)),
+].slice(0, 4);
 
 const jsonLd = {
   '@context': 'https://schema.org',

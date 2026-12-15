@@ -1,8 +1,21 @@
 import React, { useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { PullQuoteBlock, RelatedStoriesStrip } from './EditorialCards';
+import NewsletterSignup from './NewsletterSignup';
 import { getSpotifyEmbedUrl } from '../config/site';
 import type { UnifiedArticle } from '../lib/editorialData';
+
+const SIDEBAR_CATEGORIES = [
+  { label: 'MUSIC', href: '/music' },
+  { label: 'ARTISTS', href: '/artists' },
+  { label: 'CULTURE', href: '/culture' },
+  { label: 'REVIEWS', href: '/reviews' },
+  { label: 'INTERVIEWS', href: '/interviews' },
+  { label: 'PLAYLISTS', href: '/playlists' },
+  { label: 'THE ISSUE', href: '/issues' },
+  { label: 'TOP 10', href: '/top-10' },
+  { label: 'VIDEOS', href: '/videos' },
+];
 
 interface Props {
   article: UnifiedArticle;
@@ -166,115 +179,26 @@ export default function StoryArticleReader({
             )}
           </article>
 
-          {/* Sticky Essentials Sidebar */}
+          {/* Sticky Editorial Sidebar: Suggested Articles, Newsletter & Sections */}
           <aside className="min-w-0 lg:col-span-4">
             <div className="space-y-6 lg:sticky lg:top-24">
-              {/* 01 // Dispatch Essentials */}
-              <div className="border theme-card p-5 sm:p-6">
-                <div className="flex items-center justify-between border-b theme-border pb-3">
-                  <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
-                    01 // DISPATCH ESSENTIALS
-                  </span>
-                  <span className="font-mono text-[10px] font-bold theme-muted">
-                    ISSUE 0{article.issueNumber || 2}
-                  </span>
-                </div>
-
-                <dl className="mt-4 divide-y divide-[var(--border-subtle)] font-mono text-xs">
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="text-[10px] tracking-wider theme-muted">CATEGORY</dt>
-                    <dd className="font-bold text-[#ef0035]">{article.category}</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="text-[10px] tracking-wider theme-muted">AUTHOR</dt>
-                    <dd className="text-right font-bold">{article.author}</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="text-[10px] tracking-wider theme-muted">PUBLISHED</dt>
-                    <dd className="text-right">{article.publishDate}</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 py-2.5">
-                    <dt className="text-[10px] tracking-wider theme-muted">READ TIME</dt>
-                    <dd className="text-right">{article.readTime}</dd>
-                  </div>
-                  {article.artist && (
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-[10px] tracking-wider theme-muted">ARTIST</dt>
-                      <dd className="text-right font-bold">{article.artist}</dd>
-                    </div>
-                  )}
-                  {article.genre && (
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-[10px] tracking-wider theme-muted">GENRE</dt>
-                      <dd className="text-right">{article.genre}</dd>
-                    </div>
-                  )}
-                  {article.city && (
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-[10px] tracking-wider theme-muted">SCENE / CITY</dt>
-                      <dd className="text-right">{article.city}</dd>
-                    </div>
-                  )}
-                  {article.label && (
-                    <div className="flex items-center justify-between gap-3 py-2.5">
-                      <dt className="text-[10px] tracking-wider theme-muted">LABEL</dt>
-                      <dd className="text-right">{article.label}</dd>
-                    </div>
-                  )}
-                </dl>
-
-                <div className="mt-5 flex flex-col gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={shareArticle}
-                    className="min-h-[42px] w-full cursor-pointer border theme-border-strong theme-btn-outline px-4 font-mono text-[11px] font-bold tracking-[0.16em] transition hover:border-[#ef0035] hover:bg-[#ef0035] hover:text-white"
-                  >
-                    {copied ? 'ARTICLE LINK COPIED ✓' : 'SHARE THIS DISPATCH ↗'}
-                  </button>
-                  <a
-                    href="/discover"
-                    className="min-h-[40px] w-full inline-flex items-center justify-center border theme-border px-4 font-mono text-[10px] font-bold tracking-[0.16em] theme-secondary transition hover:border-[var(--border-strong)]"
-                  >
-                    BROWSE ALL DISPATCHES →
-                  </a>
-                </div>
-              </div>
-
-              {/* 02 // Audio / Spotify Embed */}
-              {article.spotifyUrl && getSpotifyEmbedUrl(article.spotifyUrl) && (
-                <div className="border theme-card p-5">
-                  <div className="mb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
-                    02 // LISTEN ON SPOTIFY
-                  </div>
-                  <iframe
-                    src={getSpotifyEmbedUrl(article.spotifyUrl)!}
-                    width="100%"
-                    height="152"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                    className="border-0"
-                    title={`${article.title} Spotify player`}
-                  />
-                </div>
-              )}
-
-              {/* 03 // Up Next in Sidebar */}
+              {/* 01 // Suggested Articles */}
               {related.length > 0 && (
                 <div className="border theme-card p-5">
                   <div className="border-b theme-border pb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
-                    UP NEXT // {article.category}
+                    SUGGESTED ARTICLES
                   </div>
-                  <div className="mt-3 divide-y divide-[var(--border-subtle)]">
+                  <div className="mt-2 divide-y divide-[var(--border-subtle)]">
                     {related.map((rel) => (
                       <a
                         key={rel.slug}
                         href={rel.href}
-                        className="group flex items-start gap-3 py-3 transition"
+                        className="group flex items-start gap-3 py-3.5 transition"
                       >
                         <img
                           src={rel.heroImage}
                           alt={rel.title}
-                          className="h-14 w-16 shrink-0 object-cover border theme-border"
+                          className="h-16 w-20 shrink-0 object-cover border theme-border"
                           loading="lazy"
                         />
                         <div className="min-w-0">
@@ -288,6 +212,62 @@ export default function StoryArticleReader({
                         </div>
                       </a>
                     ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 02 // Subscribe to Newsletter */}
+              <div className="border theme-card p-5">
+                <div className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
+                  STAY IN FREQUENCY
+                </div>
+                <h3 className="font-display-octave mt-1 text-2xl leading-none">
+                  SUBSCRIBE TO OCTAVE
+                </h3>
+                <p className="mt-2 mb-4 text-xs leading-relaxed theme-secondary">
+                  Weekly dispatches, artist portraits, album critiques, and edition drops straight to your inbox.
+                </p>
+                <NewsletterSignup compact={true} />
+              </div>
+
+              {/* 03 // Explore Sections */}
+              <div className="border theme-card p-5">
+                <div className="border-b theme-border pb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
+                  EXPLORE SECTIONS
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {SIDEBAR_CATEGORIES.map((cat) => (
+                    <a
+                      key={cat.href}
+                      href={cat.href}
+                      className={`border px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider transition hover:border-[#ef0035] hover:bg-[#ef0035] hover:text-white ${
+                        article.category === cat.label
+                          ? 'border-[#ef0035] bg-[#ef0035] text-white'
+                          : 'theme-border theme-secondary'
+                      }`}
+                    >
+                      {cat.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* 04 // Spotify Embed (when attached) */}
+              {article.spotifyUrl && getSpotifyEmbedUrl(article.spotifyUrl) && (
+                <div className="border theme-card p-5">
+                  <div className="mb-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#ef0035]">
+                    LISTEN ON SPOTIFY
+                  </div>
+                  <div className="overflow-hidden rounded-[12px] bg-black">
+                    <iframe
+                      src={getSpotifyEmbedUrl(article.spotifyUrl)!}
+                      width="100%"
+                      height="152"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      className="block w-full border-0"
+                      title={`${article.title} Spotify player`}
+                    />
                   </div>
                 </div>
               )}
