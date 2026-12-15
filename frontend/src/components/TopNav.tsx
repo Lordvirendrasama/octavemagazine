@@ -421,7 +421,8 @@ export default function TopNav({
               isDark ? 'bg-[#09090b] text-white' : 'bg-white text-[#09090b]'
             }`}
           >
-            <div className="mx-auto flex min-h-full w-full min-w-0 max-w-6xl flex-col justify-between overflow-x-clip px-4 py-4 sm:px-8 sm:py-10">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(239,0,53,0.22),transparent_58%)]" />
+            <div className="relative z-10 mx-auto flex min-h-full w-full min-w-0 max-w-6xl flex-col justify-between overflow-x-clip px-4 py-4 sm:px-8 sm:py-10">
               <div className="w-full min-w-0">
                 <motion.div
                   drag="y"
