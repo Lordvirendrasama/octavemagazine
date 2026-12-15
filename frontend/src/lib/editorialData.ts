@@ -88,9 +88,13 @@ export function mapWorkerArticleToUnified(raw: Record<string, any>): UnifiedArti
   };
 }
 
-export async function fetchWorkerArticles(limit = 50): Promise<UnifiedArticle[]> {
+export async function fetchWorkerArticles(limit = 50, category?: string): Promise<UnifiedArticle[]> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles?limit=${limit}`);
+    const params = new URLSearchParams({ limit: String(limit) });
+    if (category) params.set('category', category);
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles?${params.toString()}`, {
+      cache: 'no-store',
+    });
     if (!res.ok) return [];
     const data = await res.json();
     if (!Array.isArray(data?.articles) || data.articles.length === 0) return [];
@@ -104,12 +108,31 @@ export async function fetchWorkerArticles(limit = 50): Promise<UnifiedArticle[]>
 
 export async function fetchWorkerArticleBySlug(slug: string): Promise<UnifiedArticle | null> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles/${encodeURIComponent(slug)}`);
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/articles/${encodeURIComponent(slug)}`, {
+      cache: 'no-store',
+    });
     if (!res.ok) return null;
     const data = await res.json();
     const raw = data?.article || data;
     if (!raw || !raw.slug) return null;
     return mapWorkerArticleToUnified(raw);
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchWorkerSiteConfig(): Promise<{
+  marqueeEnabled: boolean;
+  marqueeItems: string[];
+  issueNumber: number;
+  brandName: string;
+} | null> {
+  try {
+    const res = await fetch(`${SITE_CONFIG.backendUrl}/api/public/site-config`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    return await res.json();
   } catch {
     return null;
   }
@@ -122,7 +145,7 @@ export async function getAllEditorialItems(): Promise<UnifiedArticle[]> {
 
 async function fetchWorkerList<T = any>(endpoint: string, key: string): Promise<T[]> {
   try {
-    const res = await fetch(`${SITE_CONFIG.backendUrl}${endpoint}`);
+    const res = await fetch(`${SITE_CONFIG.backendUrl}${endpoint}`, { cache: 'no-store' });
     if (!res.ok) return [];
     const data = await res.json();
     const list = data?.[key];
