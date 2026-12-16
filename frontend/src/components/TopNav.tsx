@@ -21,7 +21,7 @@ export interface SearchItem {
 const MOBILE_EDITORIAL_NAV = [
   { label: 'MUSIC', href: '/music', num: '01' },
   { label: 'ARTISTS', href: '/artists', num: '02' },
-  { label: 'CULTURE', href: '/culture', num: '03' },
+  { label: 'NEWS', href: '/news', num: '03' },
   { label: 'REVIEWS', href: '/reviews', num: '04' },
   { label: 'INTERVIEWS', href: '/interviews', num: '05' },
   { label: 'PLAYLISTS', href: '/playlists', num: '06' },
@@ -260,7 +260,7 @@ export default function TopNav({
             {[
               { label: 'MUSIC', href: '/music' },
               { label: 'ARTISTS', href: '/artists' },
-              { label: 'CULTURE', href: '/culture' },
+              { label: 'NEWS', href: '/news' },
               { label: 'REVIEWS', href: '/reviews' },
               { label: 'INTERVIEWS', href: '/interviews' },
               { label: 'PLAYLISTS', href: '/playlists' },

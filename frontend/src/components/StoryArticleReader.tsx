@@ -8,7 +8,7 @@ import type { UnifiedArticle } from '../lib/editorialData';
 const SIDEBAR_CATEGORIES = [
   { label: 'MUSIC', href: '/music' },
   { label: 'ARTISTS', href: '/artists' },
-  { label: 'CULTURE', href: '/culture' },
+  { label: 'NEWS', href: '/news' },
   { label: 'REVIEWS', href: '/reviews' },
   { label: 'INTERVIEWS', href: '/interviews' },
   { label: 'PLAYLISTS', href: '/playlists' },
