@@ -1,22 +1,74 @@
 ---
 import OctaveLayout from '../../layouts/OctaveLayout.astro';
 import ReviewsDirectory, { type ReviewCardData } from '../../components/ReviewsDirectory';
-import { fetchWorkerReviews } from '../../lib/editorialData';
+import { fetchWorkerArticles, fetchWorkerReviews, type UnifiedArticle } from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
 
-const reviews: ReviewCardData[] = await fetchWorkerReviews();
+const [albumArticles, trackArticles, legacyReviews] = await Promise.all([
+  fetchWorkerArticles(50, 'Album Review'),
+  fetchWorkerArticles(50, 'Track Review'),
+  fetchWorkerReviews(),
+]);
+
+function mapArticleToReviewCard(item: UnifiedArticle, defaultFormat: string): ReviewCardData {
+  return {
+    id: item.slug,
+    title: item.title,
+    artist: item.artist || item.author || 'OCTAVE Desk',
+    label: item.label || 'Independent',
+    city: item.city,
+    releaseDate: item.publishDate,
+    score: typeof item.score === 'number' ? item.score : 8.0,
+    essential: Boolean(item.essential),
+    format: item.format || (item.category.toUpperCase().includes('TRACK') ? 'TRACK' : defaultFormat),
+    genre: item.genre || 'Music',
+    ragaMood: item.subCategory || item.category || 'Review',
+    prahar: 'Editorial',
+    bpm: item.bpm ?? 120,
+    cover: item.heroImage,
+    author: item.author,
+    readTime: item.readTime,
+    excerpt: item.subheading,
+    isDemo: item.isDemo,
+  };
+}
+
+const seen = new Set<string>();
+const reviews: ReviewCardData[] = [];
+
+for (const item of albumArticles) {
+  if (!seen.has(item.slug)) {
+    seen.add(item.slug);
+    reviews.push(mapArticleToReviewCard(item, 'ALBUM'));
+  }
+}
+for (const item of trackArticles) {
+  if (!seen.has(item.slug)) {
+    seen.add(item.slug);
+    reviews.push(mapArticleToReviewCard(item, 'TRACK'));
+  }
+}
+for (const rev of legacyReviews) {
+  const id = String(rev.id || rev.slug || '');
+  if (id && !seen.has(id)) {
+    seen.add(id);
+    reviews.push(rev);
+  }
+}
+
+reviews.sort((a, b) => String(b.releaseDate).localeCompare(String(a.releaseDate)));
 ---
 
 <OctaveLayout
-  title={`Reviews — Albums, EPs, Singles & Live | ${SITE_CONFIG.brandName}`}
-  description="Album reviews, EP critiques, singles, and live performance dispatches rated on OCTAVE."
+  title={`Reviews — Album & Track Critiques | ${SITE_CONFIG.brandName}`}
+  description="Album reviews, track reviews, EP critiques, and live performance dispatches rated on OCTAVE."
 >
   <section class="theme-page border-b theme-border px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
     <div class="mx-auto max-w-7xl">
-      <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">SECTION 04 // REVIEWS</div>
-      <h1 class="font-display-octave mt-2 text-5xl leading-[0.88] sm:text-7xl">ALBUM, EP &amp; LIVE REVIEWS</h1>
+      <div class="font-mono text-[10px] font-bold tracking-[0.22em] text-[#ef0035]">SECTION // REVIEWS</div>
+      <h1 class="font-display-octave mt-2 text-5xl leading-[0.88] sm:text-7xl">ALBUM &amp; TRACK REVIEWS</h1>
       <p class="mt-3 max-w-2xl font-editorial text-lg theme-secondary sm:text-xl">
-        Critical verdicts paired with 10-point geometric score dials, signal timestamps, and two-critic split takes.
+        Full-length album critiques, track breakdowns, and 10-point geometric score dials from the OCTAVE desk.
       </p>
     </div>
   </section>

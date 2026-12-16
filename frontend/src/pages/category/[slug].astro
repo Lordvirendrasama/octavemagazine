@@ -4,35 +4,15 @@ import { fetchWorkerArticles } from '../../lib/editorialData';
 import { SITE_CONFIG } from '../../config/site';
 
 const CATEGORY_META: Record<string, { label: string; apiCategory: string; subtitle: string }> = {
-  'album-review': {
-    label: 'ALBUM REVIEW',
-    apiCategory: 'Album Review',
-    subtitle: 'Full-length LP critiques, ratings, and listening notes.',
-  },
-  'track-review': {
-    label: 'TRACK REVIEW',
-    apiCategory: 'Track Review',
-    subtitle: 'Single, EP, and club-cut breakdowns.',
-  },
   feature: {
     label: 'FEATURE',
     apiCategory: 'Feature',
     subtitle: 'Longform artist profiles, studio architecture, and deep dives.',
   },
-  'scene-report': {
-    label: 'SCENE REPORT',
-    apiCategory: 'Scene Report',
-    subtitle: 'On-the-ground dispatches from cities, venues, and underground collectives.',
-  },
   festival: {
     label: 'FESTIVAL',
     apiCategory: 'Festival',
     subtitle: 'Live festival coverage, stage reports, and global lineups.',
-  },
-  essay: {
-    label: 'ESSAY',
-    apiCategory: 'Essay',
-    subtitle: 'Critical writing on sound, technology, and contemporary music culture.',
   },
 };
 

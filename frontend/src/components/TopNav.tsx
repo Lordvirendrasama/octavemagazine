@@ -20,13 +20,10 @@ export interface SearchItem {
 
 const MOBILE_EDITORIAL_NAV = [
   { label: 'NEWS', href: '/news', num: '01' },
-  { label: 'ALBUM REVIEW', href: '/category/album-review', num: '02' },
-  { label: 'TRACK REVIEW', href: '/category/track-review', num: '03' },
-  { label: 'FEATURE', href: '/category/feature', num: '04' },
-  { label: 'SCENE REPORT', href: '/category/scene-report', num: '05' },
-  { label: 'INTERVIEW', href: '/interviews', num: '06' },
-  { label: 'FESTIVAL', href: '/category/festival', num: '07' },
-  { label: 'ESSAY', href: '/category/essay', num: '08' },
+  { label: 'REVIEWS', href: '/reviews', num: '02' },
+  { label: 'FEATURE', href: '/category/feature', num: '03' },
+  { label: 'INTERVIEW', href: '/interviews', num: '04' },
+  { label: 'FESTIVAL', href: '/category/festival', num: '05' },
 ];
 
 function SunIcon() {
@@ -255,17 +252,14 @@ export default function TopNav({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-3.5 font-mono text-[10px] font-bold tracking-[0.11em] whitespace-nowrap lg:flex xl:gap-5 xl:text-[11px]"
+            className="hidden items-center gap-5 font-mono text-[11px] font-bold tracking-[0.12em] whitespace-nowrap lg:flex"
           >
             {[
               { label: 'NEWS', href: '/news' },
-              { label: 'ALBUM REVIEW', href: '/category/album-review' },
-              { label: 'TRACK REVIEW', href: '/category/track-review' },
+              { label: 'REVIEWS', href: '/reviews' },
               { label: 'FEATURE', href: '/category/feature' },
-              { label: 'SCENE REPORT', href: '/category/scene-report' },
               { label: 'INTERVIEW', href: '/interviews' },
               { label: 'FESTIVAL', href: '/category/festival' },
-              { label: 'ESSAY', href: '/category/essay' },
             ].map((navItem) => {
               const isActive = currentPath.startsWith(navItem.href);
               return (
