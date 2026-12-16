@@ -19,14 +19,14 @@ export interface SearchItem {
 }
 
 const MOBILE_EDITORIAL_NAV = [
-  { label: 'MUSIC', href: '/music', num: '01' },
-  { label: 'ARTISTS', href: '/artists', num: '02' },
-  { label: 'NEWS', href: '/news', num: '03' },
-  { label: 'REVIEWS', href: '/reviews', num: '04' },
-  { label: 'INTERVIEWS', href: '/interviews', num: '05' },
-  { label: 'PLAYLISTS', href: '/playlists', num: '06' },
-  { label: 'THE ISSUE', href: '/issues', num: '07' },
-  { label: 'ABOUT', href: '/about', num: '08' },
+  { label: 'NEWS', href: '/news', num: '01' },
+  { label: 'ALBUM REVIEW', href: '/category/album-review', num: '02' },
+  { label: 'TRACK REVIEW', href: '/category/track-review', num: '03' },
+  { label: 'FEATURE', href: '/category/feature', num: '04' },
+  { label: 'SCENE REPORT', href: '/category/scene-report', num: '05' },
+  { label: 'INTERVIEW', href: '/interviews', num: '06' },
+  { label: 'FESTIVAL', href: '/category/festival', num: '07' },
+  { label: 'ESSAY', href: '/category/essay', num: '08' },
 ];
 
 function SunIcon() {
@@ -255,16 +255,17 @@ export default function TopNav({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-5 font-mono text-[11px] font-bold tracking-[0.12em] lg:flex"
+            className="hidden items-center gap-3.5 font-mono text-[10px] font-bold tracking-[0.11em] whitespace-nowrap lg:flex xl:gap-5 xl:text-[11px]"
           >
             {[
-              { label: 'MUSIC', href: '/music' },
-              { label: 'ARTISTS', href: '/artists' },
               { label: 'NEWS', href: '/news' },
-              { label: 'REVIEWS', href: '/reviews' },
-              { label: 'INTERVIEWS', href: '/interviews' },
-              { label: 'PLAYLISTS', href: '/playlists' },
-              { label: 'THE ISSUE', href: '/issues' },
+              { label: 'ALBUM REVIEW', href: '/category/album-review' },
+              { label: 'TRACK REVIEW', href: '/category/track-review' },
+              { label: 'FEATURE', href: '/category/feature' },
+              { label: 'SCENE REPORT', href: '/category/scene-report' },
+              { label: 'INTERVIEW', href: '/interviews' },
+              { label: 'FESTIVAL', href: '/category/festival' },
+              { label: 'ESSAY', href: '/category/essay' },
             ].map((navItem) => {
               const isActive = currentPath.startsWith(navItem.href);
               return (
